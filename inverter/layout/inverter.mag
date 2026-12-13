@@ -1,0 +1,16 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797184765
+<< error_p >>
+rect 123 857 181 863
+rect 123 823 135 857
+rect 123 817 181 823
+rect 123 129 181 135
+rect 123 95 135 129
+rect 123 89 181 95
+use sky130_fd_pr__pfet_01v8_WCQCF2  sky130_fd_pr__pfet_01v8_WCQCF2_0
+timestamp 1797184765
+transform 1 0 152 0 1 476
+box -211 -519 211 519
+<< end >>
