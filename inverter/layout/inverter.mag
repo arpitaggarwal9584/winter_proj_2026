@@ -1,16 +1,32 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1797184765
-<< error_p >>
-rect 123 857 181 863
-rect 123 823 135 857
-rect 123 817 181 823
-rect 123 129 181 135
-rect 123 95 135 129
-rect 123 89 181 95
+timestamp 1797264913
+<< locali >>
+rect 179 446 327 506
+rect 183 -683 331 -623
+<< metal1 >>
+rect 113 817 191 877
+rect 40 176 131 236
+rect 40 -553 85 176
+rect 127 -521 181 135
+rect 40 -680 135 -553
+rect 117 -845 195 -785
+use sky130_fd_pr__nfet_01v8_34VMYE  sky130_fd_pr__nfet_01v8_34VMYE_0
+timestamp 1797237712
+transform 1 0 156 0 1 -653
+box -211 -310 211 310
 use sky130_fd_pr__pfet_01v8_WCQCF2  sky130_fd_pr__pfet_01v8_WCQCF2_0
 timestamp 1797184765
 transform 1 0 152 0 1 476
 box -211 -519 211 519
+<< labels >>
+rlabel metal1 154 -200 154 -200 0 in
+port 1 nsew
+rlabel locali 253 476 253 476 0 vdd
+port 3 nsew
+rlabel locali 257 -653 257 -653 0 gnd
+port 4 nsew
+rlabel metal1 62 -200 62 -200 0 out
+port 2 nsew
 << end >>
