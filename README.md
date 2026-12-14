@@ -19,7 +19,7 @@ Each result is compared with the hand analysis from Sedra and Smith, *Microelect
 
 | Days | Work | Status |
 |---|---|---|
-| 1-2 | Toolchain; CMOS inverter schematic, simulation and layout | Schematic and simulation done; layout started |
+| 1-2 | Toolchain; CMOS inverter schematic, simulation and layout | Done: DRC clean, LVS match, post-layout simulated |
 | 3-4 | gm/ID characterisation of SKY130 transistors | Not started |
 | 5-9 | Two-stage Miller-compensated op-amp design | Not started |
 | 10-13 | Op-amp layout, DRC, LVS, post-layout simulation | Not started |
@@ -30,9 +30,13 @@ Each result is compared with the hand analysis from Sedra and Smith, *Microelect
 
 ```
 inverter/
-  schematic/   xschem schematic with the simulation commands (inverter.sch)
-  layout/      Magic layout (work in progress)
-  results/     Simulation plots and ngspice measurements
+  schematic/   inverter.sch (test bench with simulation commands),
+               inverter_core.sch (transistors and pins only, for LVS)
+  layout/      Magic layout (inverter.mag), LVS netlist (inverter.spice)
+               and parasitic netlist (inverter_pex.spice)
+  lvs/         Schematic netlist and Netgen report
+  postlayout/  Test bench comparing schematic and layout (tb_compare.spice)
+  results/     Plots and ngspice measurements
   results.md   Results table and analysis
 setup/
   designinit   Container settings that select the SKY130A PDK
@@ -52,7 +56,9 @@ SKY130 1.8 V devices, L = 0.15 um, W_n = 1 um, 10 fF load, typical corner, 27 C.
 | Average propagation delay t_P | 46.0 ps | 41.3 ps |
 | Rise time / fall time | 78.5 / 47.8 ps | 55.8 / 49.3 ps |
 
-Widening the pFET from 2 um to 3 um balances its strength against the nFET: V_M moves to within 7 mV of VDD/2, and the rise time comes close to the fall time. Full analysis in [inverter/results.md](inverter/results.md).
+Widening the pFET from 2 um to 3 um balances its strength against the nFET: V_M moves to within 7 mV of VDD/2, and the rise time comes close to the fall time. The W_p = 3 um inverter was then laid out in Magic. It is DRC clean and passes LVS ("Circuits match uniquely"). With the extracted wiring capacitance, it is about 12 % slower than the schematic: t_P rises from 39.5 ps to 44.3 ps.
+
+Full analysis in [inverter/results.md](inverter/results.md).
 
 ## Reproducing the simulation
 
@@ -60,3 +66,5 @@ Widening the pFET from 2 um to 3 um balances its strength against the nFET: V_M 
 2. Copy `setup/designinit` to `/foss/designs/.designinit`, so the container selects SKY130A at start-up.
 3. Open the schematic: `cd /foss/designs/inverter/schematic && xschem inverter.sch`.
 4. Click **Netlist**, then **Simulate**. The plots and measurements appear in ngspice.
+5. LVS: `cd /foss/designs/inverter && netgen -batch lvs "layout/inverter.spice inverter" "lvs/inverter_core.spice inverter_core" $PDKPATH/libs.tech/netgen/sky130A_setup.tcl lvs_report.out`
+6. Post-layout comparison: `cd /foss/designs/inverter/postlayout && ngspice tb_compare.spice`

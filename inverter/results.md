@@ -40,6 +40,49 @@ Plots: `results/01` to `05` for W_p = 2 um, `results/06` to `10` for W_p = 3 um.
 6. **Quiescent current is effectively zero (about 2 pA)**, as Sedra's static analysis predicts: in either steady state one transistor is off.
 7. **The brief spikes beyond the rails at each input edge** come from gate-to-drain capacitance coupling the fast input edge to the output before the transistors respond.
 
+## Layout, DRC, LVS and post-layout simulation (W_p = 3 um)
+
+**Layout** (`layout/inverter.mag`, drawn in Magic): the pFET sits above the nFET with the gates in line. Each device has a full guard ring (body contact): n+ in the n-well for the pFET, p+ in the substrate for the nFET.
+
+- Input: a vertical metal1 strip joins the two inner gate contacts.
+- Output: a metal1 path joins the two drains, routed to the left of the input strip.
+- Supplies: short local-interconnect (li) strips join each source to its own guard ring. The rings carry the `vdd` and `gnd` ports.
+- The two unused outer gate contacts are enlarged into metal1 pads, to meet the minimum-area rule.
+
+**DRC:** clean (`drc why` on the top cell reports no errors). The errors fixed on the way were a 0.02 um metal1 gap (minimum 0.14 um), a metal1 notch, and gate-contact squares below the minimum metal1 area.
+
+**LVS:** Netgen reports "Circuits match uniquely". It compared the extracted layout (`layout/inverter.spice`) with the schematic cell `schematic/inverter_core.sch` (netlist in `lvs/inverter_core.spice`): 2 devices and 4 nets on each side, with matching sizes. Full report: `lvs/lvs_report.out`.
+
+**Parasitic capacitance extracted from the layout** (`layout/inverter_pex.spice`):
+
+| Between | Capacitance |
+|---|---|
+| out and vdd | 0.81 fF |
+| out and gnd | 0.61 fF |
+| out and in | 0.43 fF |
+| in and gnd | 0.59 fF |
+| in and vdd | 0.37 fF |
+| vdd and gnd | 1.83 fF |
+
+**Post-layout simulation** (`postlayout/tb_compare.spice`): the schematic inverter and the extracted layout run side by side, with the same input and the same 10 fF load. Both use the same junction areas, so the only difference is the layout's wiring capacitance.
+
+| Quantity | Schematic | Layout | Change |
+|---|---|---|---|
+| t_PHL | 41.2 ps | 46.3 ps | +12.5 % |
+| t_PLH | 37.8 ps | 42.2 ps | +11.8 % |
+| t_P (average) | 39.5 ps | 44.3 ps | +12.1 % |
+| t_f | 45.9 ps | 52.3 ps | +14.0 % |
+| t_r | 51.5 ps | 58.1 ps | +12.8 % |
+
+Plots: `results/11` (LVS), `results/12` (measurements), `results/13` (waveforms).
+
+**Analysis**
+
+1. **The layout is about 12 % slower.** The wiring adds about 1.4 fF from the output to the two rails, which the transistors must also charge and discharge.
+2. **The rise is smaller than a naive estimate.** Dividing 1.9 fF by the 10 fF load predicts about 19 %. The output already carried more than 10 fF before the wiring was added, because the transistors' own drain junctions and gate overlaps load it too. So the same extra capacitance is a smaller fraction of the total.
+3. **The out-to-in capacitance counts almost double** (the Miller effect). Input and output swing in opposite directions, so this capacitor sees close to twice the voltage change. It also makes the overshoot past the rails at each input edge slightly larger.
+4. **The schematic delays here are 1 to 2 ps below the Day 1 values.** The Day 1 xschem netlist also included a small source and drain series resistance (`nrd`, `nrs`), which Magic's extraction does not produce. Both versions in this comparison leave it out, so the comparison stays like for like.
+
 ## Comparison with Sedra and Smith (to be completed)
 
 The trends above match Sedra's square-law analysis. A numeric comparison (hand predictions of V_M, t_PHL and t_PLH against simulation) will be added once k'_n, k'_p and V_t for SKY130 are extracted in the gm/ID characterisation (Days 3 and 4).

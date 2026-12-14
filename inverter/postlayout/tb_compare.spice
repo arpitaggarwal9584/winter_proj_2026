@@ -1,0 +1,39 @@
+* Inverter: schematic vs post-layout comparison (same input, same 10 fF load)
+* Run from this folder with:  ngspice tb_compare.spice
+
+* SKY130 transistor models, typical corner (same as corner.sym in xschem)
+.lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+
+* Version 1: the schematic inverter, written exactly as xschem netlists it for
+* simulation on Day 1 (ad/as/pd/ps from xschem's default formulas: no wire capacitance)
+.subckt inverter_core in out vdd gnd
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58
+XM2 out in gnd gnd sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58
+.ends
+
+* Version 2: the inverter extracted from your layout, with wire capacitances
+.include ../layout/inverter_pex.spice
+
+* Supply and input (same as the Day 1 test bench)
+Vdd vdd 0 1.8
+Vin in 0 pulse(0 1.8 0 50p 50p 1n 2n)
+
+* Port order for both cells: in out vdd gnd
+Xsch in out_sch vdd 0 inverter_core
+Xlay in out_lay vdd 0 inverter
+Csch out_sch 0 10f
+Clay out_lay 0 10f
+
+.control
+tran 1p 4n
+meas tran tphl_sch trig v(in) val=0.9 rise=1 targ v(out_sch) val=0.9 fall=1
+meas tran tphl_lay trig v(in) val=0.9 rise=1 targ v(out_lay) val=0.9 fall=1
+meas tran tplh_sch trig v(in) val=0.9 fall=1 targ v(out_sch) val=0.9 rise=1
+meas tran tplh_lay trig v(in) val=0.9 fall=1 targ v(out_lay) val=0.9 rise=1
+meas tran tf_sch trig v(out_sch) val=1.62 fall=1 targ v(out_sch) val=0.18 fall=1
+meas tran tf_lay trig v(out_lay) val=1.62 fall=1 targ v(out_lay) val=0.18 fall=1
+meas tran tr_sch trig v(out_sch) val=0.18 rise=1 targ v(out_sch) val=1.62 rise=1
+meas tran tr_lay trig v(out_lay) val=0.18 rise=1 targ v(out_lay) val=1.62 rise=1
+plot v(in) v(out_sch) v(out_lay)
+.endc
+.end

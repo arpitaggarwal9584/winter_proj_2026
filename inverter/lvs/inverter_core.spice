@@ -1,0 +1,6 @@
+** sch_path: /foss/designs/inverter/inverter_core.sch
+.subckt inverter_core in out vdd gnd
+*.PININFO in:I out:O vdd:B gnd:B
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=3 nf=1
+XM2 out in gnd gnd sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1
+.ends
