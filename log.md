@@ -13,3 +13,9 @@ Three lines per day: what was done, what broke, and the first task for tomorrow.
 - **Done:** placed the nFET under the pFET in Magic; wired input and output in metal1, and each source to its guard ring in li; added the in, out, vdd and gnd ports; cleared DRC; LVS matches the schematic; the post-layout simulation shows the layout about 12 % slower (t_P 39.5 ps to 44.3 ps).
 - **Broke:** labels placed on the guard rings attached to nothing, because the rings live inside the transistor cells (fix: label the top-cell li strips); vdd and gnd were shorted in the LVS schematic by a shared label name; ext2spice lost its settings when Magic restarted; copy-paste into noVNC is slow.
 - **Next:** set up XQuartz for normal copy-paste; start the gm/ID characterisation (Day 3).
+
+## Day 3 (15 December)
+
+- **Done:** moved to XQuartz (X11 mode) for normal copy-paste; read Jespers and Murmann, Chapter 1 (why gm/ID); drew the sweep test bench and swept both devices at four lengths; drew the gm/ID design charts in Python (Day 4 work, started early); fitted the square law to get k' and V_t for the Sedra comparison.
+- **Broke:** the ngspice loop variable must be lowercase (`foreach L` failed, `foreach len` works); `$len.txt` is read as one variable name; `reset` clears the save list, so the device values came out constant until `save` moved inside the loop; the chart legend covered the gain curves (moved below the charts).
+- **Next:** write the op-amp specification and size it by hand from the charts (Day 5).
