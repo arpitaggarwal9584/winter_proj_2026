@@ -64,7 +64,7 @@ for dev in DEVICES:
         k_prime, vt = fit_square_law(s, L)
         vt_model = s["vth"][np.argmin(np.abs(s["vgs"] - 0.9))]
         lines.append(f"{dev}    {L:5}  {k_prime*1e6:10.0f}  {vt:9.3f}  "
-                     f"{vt_model:12.3f}  {gm_id[ok].max():14.1f}")
+                     f"{vt_model:12.3f}  {gm_id.max():14.1f}")
 
     titles = ["Current density ID/W", "Intrinsic gain gm/gds",
               "Transit frequency fT"]
