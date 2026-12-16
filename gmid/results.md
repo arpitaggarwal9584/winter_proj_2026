@@ -35,8 +35,8 @@ To compare with Sedra and Smith, the square law was fitted to the simulated data
 | V_tn, model vth (V) | 0.55 | 0.59 | 0.63 | 0.71 |
 | abs(V_tp), fit (V) | 1.00 | 0.98 | 0.94 | 0.65 |
 | abs(V_tp), model vth (V) | 1.04 | 1.02 | 0.98 | 0.70 |
-| Peak g_m/I_D, nFET (S/A) | 26.5 | 27.1 | 26.8 | 24.3 |
-| Peak g_m/I_D, pFET (S/A) | 24.9 | 27.0 | 27.6 | 20.6 |
+| Peak g_m/I_D, nFET (S/A) | 26.8 | 27.4 | 27.0 | 24.4 |
+| Peak g_m/I_D, pFET (S/A) | 31.7 | 30.1 | 30.5 | 25.1 |
 
 The square law predicts g_m/I_D = 2/V_OV. The simulation follows that curve above about 0.3 V of overdrive, but near threshold, where the square law says g_m/I_D should grow without limit, the real device levels off at about 25 S/A (weak inversion).
 
@@ -51,7 +51,7 @@ The square law predicts g_m/I_D = 2/V_OV. The simulation follows that curve abov
    - nFET: V_t rises from 0.55 V to 0.71 V at short L. This is the reverse short-channel effect: halo (pocket) implants near the source and drain raise the average channel doping when the channel is short.
    - Which effect wins depends on the foundry's implant recipe for each device, which is not public.
 4. **The high threshold is a leakage choice.** Below threshold, the current falls about tenfold for every 80-100 mV. With V_tp near 1 V, the off-state leakage stays tiny; the nFET leaks about 2 pA at V_GS = 0 (L = 0.15 um). SKY130 also offers low-V_t variants (`_lvt`) when headroom matters more than leakage.
-5. **Peak g_m/I_D.** About 24-27 S/A for the nFET and 21-28 S/A for the pFET, close to the upper limit of about 30 S/A quoted by Jespers and Murmann (p. 10).
+5. **Peak g_m/I_D.** About 24-27 S/A for the nFET and 25-32 S/A for the pFET, close to the upper limit of about 30 S/A quoted by Jespers and Murmann (p. 10). The short devices have the lowest ceilings, because the source and drain share control of the channel with the gate. The pFET peaks occur at currents below the cut-off used for the charts, so the chart curves stop before reaching them.
 
 ## Reproducing
 
