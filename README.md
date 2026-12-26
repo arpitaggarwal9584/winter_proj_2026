@@ -23,7 +23,7 @@ Each result is compared with the hand analysis from Sedra and Smith, *Microelect
 | 3-4 | gm/ID characterisation of SKY130 transistors | Done: sweeps, design charts, square-law comparison |
 | 5-9 | Two-stage Miller-compensated op-amp design | Done: gain, bandwidth and phase margin meet their targets at all 15 corner and temperature points; output swing target revised |
 | 10-13 | Op-amp layout, DRC, LVS, post-layout simulation | Done: DRC clean, LVS match, post-layout simulated |
-| 14-18 | Current-starved ring VCO | Not started |
+| 14-18 | Current-starved ring VCO | In progress |
 | 19-20 | Write-up | Not started |
 
 ## Repository layout
