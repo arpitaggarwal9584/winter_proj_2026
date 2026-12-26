@@ -19,3 +19,15 @@ Three lines per day: what was done, what broke, and the first task for tomorrow.
 - **Done:** moved to XQuartz (X11 mode) for normal copy-paste; read Jespers and Murmann, Chapter 1 (why gm/ID); drew the sweep test bench and swept both devices at four lengths; drew the gm/ID design charts in Python (Day 4 work, started early); fitted the square law to get k' and V_t for the Sedra comparison.
 - **Broke:** the ngspice loop variable must be lowercase (`foreach L` failed, `foreach len` works); `$len.txt` is read as one variable name; `reset` clears the save list, so the device values came out constant until `save` moved inside the loop; the chart legend covered the gain curves (moved below the charts).
 - **Next:** write the op-amp specification and size it by hand from the charts (Day 5).
+
+## Days 5 to 9 (16 to 22 December)
+
+- **Done:** studied feedback, poles, phase margin and two-stage compensation; sized the op-amp by hand from the gm/ID charts; drew it in xschem with four test benches; simulated gain, bandwidth, step response, swing, CMRR, PSRR, noise, corners, temperature and Monte Carlo; reached the final sizes in six versions.
+- **Broke:** bandwidth came out at 18 MHz against a 20 MHz target, then failed again at 125 C; CMRR was 61.5 dB against 70 dB; the 3-sigma offset was 9 mV against 5 mV, because matching was left out of the hand design; splitting transistors into fingers for the layout lowered CMRR again; the output swing target was missed and revised. Details in `opamp/design_history.md`.
+- **Next:** op-amp layout.
+
+## Days 10 to 13 (22 to 26 December)
+
+- **Done:** placed the eight blocks in Magic and wired them; DRC clean, LVS matches; the post-layout simulation shows the layout about 4 % slower (24.9 MHz against 26.0 MHz) and still within the targets at all corners. A script by Claude drew the first version of the wiring. That wiring was removed and drawn again by hand with typed commands, to learn how it works.
+- **Broke:** M5 was placed on top of M8; M7 was first created with one finger instead of seven; a metal 2 bar was 0.08 um too high to cover its vias; pressing the space bar in Magic switched tools and stopped the zoom keys.
+- **Next:** current-starved ring VCO (Day 14).

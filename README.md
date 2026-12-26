@@ -21,8 +21,8 @@ Each result is compared with the hand analysis from Sedra and Smith, *Microelect
 |---|---|---|
 | 1-2 | Toolchain; CMOS inverter schematic, simulation and layout | Done: DRC clean, LVS match, post-layout simulated |
 | 3-4 | gm/ID characterisation of SKY130 transistors | Done: sweeps, design charts, square-law comparison |
-| 5-9 | Two-stage Miller-compensated op-amp design | Not started |
-| 10-13 | Op-amp layout, DRC, LVS, post-layout simulation | Not started |
+| 5-9 | Two-stage Miller-compensated op-amp design | Done: gain, bandwidth and phase margin meet their targets at all 15 corner and temperature points; output swing target revised |
+| 10-13 | Op-amp layout, DRC, LVS, post-layout simulation | Done: DRC clean, LVS match, post-layout simulated |
 | 14-18 | Current-starved ring VCO | Not started |
 | 19-20 | Write-up | Not started |
 
@@ -44,12 +44,22 @@ gmid/
   charts/      Design charts and fitted Sedra parameters
   gmid_charts.py  Draws the charts from the data
   results.md   Results and comparison with the square-law model
+opamp/
+  opamp_core.sch, .sym   The op-amp
+  tb_opamp_*.sch         Test benches: AC, CMRR and PSRR, output swing, step response
+  run_*.sh               Scripts that run the tests, corners, noise, Monte Carlo
+                         and the schematic-layout comparison
+  layout/                Magic layout, DRC and LVS script, extracted netlist
+  results/               Numbers and pictures
+  results.md             Results table and analysis
+  hand_sizing.md         First design from the gm/ID charts
+  design_history.md      Changes, mistakes, corrections and credits
 setup/
   designinit   Container settings that select the SKY130A PDK
 log.md         Daily log: what was done, what broke, next task
 ```
 
-Folders for the later designs (`opamp/`, `vco/`) are added as the sprint reaches them.
+A `vco/` folder is added when the sprint reaches it.
 
 ## Inverter: key results so far
 
@@ -79,6 +89,25 @@ The long-channel ratio k'n/k'p = 3.5 agrees with the 3.3 inferred from the Day 1
 
 Full analysis in [gmid/results.md](gmid/results.md).
 
+## Two-stage op-amp: key results
+
+![Op-amp layout](opamp/results/layout_view.png)
+
+Typical corner, 27 C, 1.8 V supply, 2 pF load.
+
+| Quantity | Target | Schematic | Layout |
+|---|---|---|---|
+| DC gain | >= 70 dB | 74.5 dB | 74.6 dB |
+| Unity-gain bandwidth | >= 20 MHz | 26.0 MHz | 24.9 MHz |
+| Phase margin | >= 60 deg | 65.8 deg | 66.2 deg |
+| Slew rate, rising / falling | >= 10 V/us | 15.4 / 17.1 V/us | 14.7 / 16.3 V/us |
+| CMRR / PSRR | >= 70 / 60 dB | 83.2 / 71.4 dB | 81.6 / 72.0 dB |
+| Offset, 3 sigma | <= 5 mV | 4.4 mV | not run |
+
+Gain, bandwidth and phase margin also meet the targets in the layout at five process corners and three temperatures (worst case 70.6 dB, 20.2 MHz, 65.3 deg). The output swing is 0.33 to 1.48 V; the original target of 0.2 to 1.6 V was missed and then revised.
+
+The hand design needed six versions to get here. The changes, the mistakes and the part played by an AI assistant (Claude) are recorded in [opamp/design_history.md](opamp/design_history.md). Full analysis in [opamp/results.md](opamp/results.md).
+
 ## Reproducing the simulation
 
 1. Start IIC-OSIC-TOOLS with this repository's working folder mounted as `/foss/designs`.
@@ -87,3 +116,5 @@ Full analysis in [gmid/results.md](gmid/results.md).
 4. Click **Netlist**, then **Simulate**. The plots and measurements appear in ngspice.
 5. LVS: `cd /foss/designs/inverter && netgen -batch lvs "layout/inverter.spice inverter" "lvs/inverter_core.spice inverter_core" $PDKPATH/libs.tech/netgen/sky130A_setup.tcl lvs_report.out`
 6. Post-layout comparison: `cd /foss/designs/inverter/postlayout && ngspice tb_compare.spice`
+7. Op-amp, all schematic tests: `cd /foss/designs/opamp && bash run_all.sh`
+8. Op-amp layout: `cd /foss/designs/opamp/layout && bash check_layout.sh`, then `cd .. && bash run_postlayout.sh`
