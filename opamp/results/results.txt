@@ -1,0 +1,68 @@
+== Sizes ==
+R1 vout vinn 1G
+XM1 A vinn P GND sky130_fd_pr__nfet_01v8 L=1 W=24
+XM2 X vinp P GND sky130_fd_pr__nfet_01v8 L=1 W=24
+XM3 A A VDD VDD sky130_fd_pr__pfet_01v8 L=1.5 W=11
+XM4 X A VDD VDD sky130_fd_pr__pfet_01v8 L=1.5 W=11
+XM6 vout X VDD VDD sky130_fd_pr__pfet_01v8 L=0.5 W=33
+XM7 vout iref GND GND sky130_fd_pr__nfet_01v8 L=1 W=18.9
+XM8 iref iref GND GND sky130_fd_pr__nfet_01v8 L=1 W=2.7
+XM5 P iref GND GND sky130_fd_pr__nfet_01v8 L=1 W=2.7
+XM9 A GND GND GND sky130_fd_pr__nfet_01v8 L=1 W=6
+XM10 A GND GND GND sky130_fd_pr__nfet_01v8 L=1 W=6
+XM11 A VDD VDD VDD sky130_fd_pr__pfet_01v8 L=1.5 W=5.5
+XM12 A VDD VDD VDD sky130_fd_pr__pfet_01v8 L=1.5 W=5.5
+
+== CMRR and PSRR ==
+adm                 =  7.45403e+01
+cmrr_dc             =  8.31836e+01
+psrr_dc             =  7.14154e+01
+
+== Step response ==
+vpeak               =  1.05225e+00 at=  1.18450e-07
+trise               =  1.29933e-08 targ=  1.21703e-07 trig=  1.08710e-07
+tfall               =  1.16856e-08 targ=  6.21618e-07 trig=  6.09932e-07
+
+== Output swing ==
+gmax                =  5.41374e+03 at=  1.00005e+00
+gdc                 =  5.33296e+03
+vlow6               =  3.27046e-01
+vhigh6              =  1.47540e+00
+
+== Corners and temperature ==
+corner    temp   gain_dB   UGB_MHz  PM_deg
+tt         -40      74.3      30.0    67.1
+tt          27      74.5      26.0    65.8
+tt         125      74.1      21.4    65.6
+ss         -40      74.3      29.8    66.6
+ss          27      74.5      25.7    65.2
+ss         125      74.1      21.1    65.1
+ff         -40      74.3      30.3    67.7
+ff          27      74.5      26.2    66.3
+ff         125      74.0      21.6    66.2
+sf         -40      71.1      30.0    66.5
+sf          27      72.5      26.1    65.3
+sf         125      73.0      21.5    65.2
+fs         -40      75.7      29.9    67.6
+fs          27      75.5      25.8    66.2
+fs         125      74.7      21.2    66.0
+
+== Noise ==
+frequency_Hz  noise_nV_per_rtHz
+10               1957.1
+1k                271.8
+100k               44.0
+1meg               26.0
+10meg              23.8
+Total input noise, 10 Hz to 20 MHz: 116.8 uV rms
+
+== Monte Carlo ==
+Running 200 Monte Carlo runs ...
+                mean     sigma       min       max
+offset_mV      -0.14      1.46     -3.50      4.57
+gain_dB        74.54      0.12     74.22     74.85
+CMRR_dB        84.06     10.04     69.33    125.66
+PSRR_dB        71.70      2.60     67.26     90.43
+
+runs 200   offset 3-sigma 4.37 mV (target 5)
+CMRR >= 70 dB in 199 runs, PSRR >= 60 dB in 200 runs
