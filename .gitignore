@@ -3,3 +3,13 @@
 *.log
 simulations/
 check.txt
+
+# Output files the test scripts write next to themselves.
+# The copies worth keeping are in each results/ or lvs/ folder.
+/opamp/results.txt
+/opamp/corners.txt
+/opamp/mc.txt
+/opamp/mc_summary.txt
+/opamp/noise.txt
+/opamp/postlayout.txt
+/inverter/lvs_report.out
