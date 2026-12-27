@@ -1,18 +1,15 @@
-"""Jitter of the ring VCO. Called by run_jitter_vco.sh.
-make  : adds noise sources to the netlist of tb_vco.sch and writes three decks
-report: measures the periods, prints the table, draws jitter_vco.png"""
+# Jitter of the ring VCO, called by run_jitter_vco.sh
 import sys
 import numpy as np
 
-NT = 20e-12     # a new random noise value every 20 ps (one period is about 1630 ps)
-# White noise current of each transistor in A/sqrt(Hz), from an ngspice .noise run
-# near 1 GHz at vctrl = 1.0 V, tt, 27 C
+NT = 20e-12  # noise time step
+# white noise of each transistor in A/sqrt(Hz), from a .noise run
 M1, M4, M2, M3 = 2.77e-12, 2.00e-12, 4.17e-12, 3.70e-12
 RUNS = ["off", "limiters", "all"]
 NAMES = {"off": "no noise (check)", "limiters": "limiters + bias", "all": "all transistors (upper limit)"}
 
 def source(name, a, b, s):
-    na = s / np.sqrt(2 * NT)            # size of the random steps that gives noise density s
+    na = s / np.sqrt(2 * NT)
     return f"I{name} {a} {b} DC 0 TRNOISE({na:.4g} {NT:.3g} 0 0)\n"
 
 def make():
@@ -31,9 +28,9 @@ def make():
 
 def load(run):
     t, v = np.loadtxt(run + ".txt").T
-    k = np.where((v[:-1] < 0.9) & (v[1:] >= 0.9))[0]                # rising crossings of 0.9 V
+    k = np.where((v[:-1] < 0.9) & (v[1:] >= 0.9))[0]  # rising edges
     tc = t[k] + (0.9 - v[k]) / (v[k + 1] - v[k]) * (t[k + 1] - t[k])
-    return t, v, tc[tc > 20e-9]                                     # skip the start-up
+    return t, v, tc[tc > 20e-9]  # skip start-up
 
 def report(out):
     from scipy.signal import welch
@@ -57,7 +54,7 @@ def report(out):
         fs = 1 / 5e-12; tu = np.arange(20e-9, t[-1], 1 / fs); x = np.interp(tu, t, v)
         f, P = welch(x - x.mean(), fs, window="blackmanharris", nperseg=2**18)
         f0 = 1e12 / T.mean(); near = abs(f - f0) < 5e6
-        level = 10 * np.log10(P / (P[near].sum() * (f[1] - f[0])))      # dB relative to the tone, per Hz
+        level = 10 * np.log10(P / (P[near].sum() * (f[1] - f[0])))  # dBc/Hz
         ax[2].plot((f - f0) / 1e6, level, color=col[run], lw=1.1, label=NAMES[run])
         if run != "off":
             s = (abs(abs(f - f0) - 10e6) < 2.5e6)

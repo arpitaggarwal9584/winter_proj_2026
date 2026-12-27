@@ -39,17 +39,18 @@ Plots: `results/01` to `05` for W_p = 2 um, `results/06` to `10` for W_p = 3 um.
 3. **The fall got slightly slower.** The wider pFET adds drain capacitance at the output, which the nFET must also discharge.
 4. **The peak short-circuit current rose.** A stronger pFET conducts more while both devices are on near V_M.
 5. **The cost this test does not show:** the pFET is 50 % larger, and the inverter's input is harder to drive for the stage before it. The ideal input source hides this.
-6. **Quiescent current is effectively zero (about 2 pA)**, as Sedra's static analysis predicts: in either steady state one transistor is off.
-7. **The brief spikes beyond the rails at each input edge** come from gate-to-drain capacitance coupling the fast input edge to the output before the transistors respond.
+6. **The brief spikes beyond the rails at each input edge** come from gate-to-drain capacitance coupling the fast input edge to the output before the transistors respond.
 
 ## Layout, DRC, LVS and post-layout simulation (W_p = 3 um)
 
 **Layout** (`layout/inverter.mag`, drawn in Magic): the pFET sits above the nFET with the gates in line. Each device has a full guard ring (body contact): n+ in the n-well for the pFET, p+ in the substrate for the nFET.
 
-- Input: a vertical metal1 strip joins the two inner gate contacts.
-- Output: a metal1 path joins the two drains, routed to the left of the input strip.
-- Supplies: short local-interconnect (li) strips join each source to its own guard ring. The rings carry the `vdd` and `gnd` ports.
-- The two unused outer gate contacts are enlarged into metal1 pads, to meet the minimum-area rule.
+<img src="../docs/images/invlay.png" width="420" alt="Inverter layout with its parts numbered">
+
+- Input (3): a vertical metal1 strip joins the two inner gate contacts.
+- Output (4): a metal1 path joins the two drains, routed to the left of the input strip.
+- Supplies (5 to 7): short local-interconnect (li) strips join each source to its own guard ring. The rings carry the `vdd` and `gnd` ports.
+- The two unused outer gate contacts (8) are enlarged into metal1 pads, to meet the minimum-area rule.
 
 **DRC:** clean (`drc why` on the top cell reports no errors). The errors fixed on the way were a 0.02 um metal1 gap (minimum 0.14 um), a metal1 notch, and gate-contact squares below the minimum metal1 area.
 
