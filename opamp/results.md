@@ -107,7 +107,7 @@ The extraction finds 39 fF of extra capacitance between the plates of Cc, about 
 
 ## Layout
 
-![Layout](results/layout_view.png)
+![Layout with the blocks numbered](../docs/images/oplay.png)
 
 DRC: 0 errors. LVS: circuits match uniquely. The input pair is common-centroid, the mirror is symmetric about its centre, and a guard ring surrounds every transistor block and Rz. The net map below gives each net its own colour.
 

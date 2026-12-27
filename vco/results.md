@@ -66,7 +66,7 @@ This current starts the ring when n0 is released. It is not a leakage current, a
 
 ## Tuning curve
 
-![Tuning curves](results/tuning_corners.png)
+![Tuning curves of the schematic at 15 points](../docs/images/tuning.png)
 
 | vctrl (V) | Frequency, schematic (MHz) | Frequency, layout (MHz) | Power, layout (uW) |
 |---|---|---|---|
@@ -116,7 +116,9 @@ A lower supply also lowers the highest control voltage, so the ring cannot reach
 
 ## Jitter
 
-![Jitter](results/jitter_vco.png)
+![Jitter](../docs/images/jitter.png)
+
+The figure comes from a repeat run with new random noise. Its RMS values are 1.60 and 3.09 ps, close to the table. The error after 100 periods differs more (about 18 ps instead of 13.1 ps for the limiters and bias), because few independent groups go into it.
 
 Schematic, vctrl = 1.0 V, tt, 27 C, 2444 periods.
 
@@ -136,11 +138,11 @@ The timing error grows with the number of periods, because nothing in a free-run
 
 ## Layout
 
-![Layout](results/layout_view.png)
+<img src="../docs/images/vcolay.png" width="420" alt="Layout of the VCO">
 
 The four transistors of a stage are stacked, M1 at the bottom and M4 at the top. The input and output wires are only 1 to 2 um long. Neighbouring stages share their guard rings. The layout measures 12.1 x 15.1 um.
 
-![Before and after layout](results/postlayout_vco.png)
+<img src="../docs/images/post.png" width="520" alt="Tuning curve before and after layout">
 
 The layout is 20 to 23 % slower than the schematic at every vctrl, and its power differs by less than 2 %. The current is set by vctrl and does not depend on the wires. The frequency depends on I/C, and the wires add about 2 fF to the 8 fF of each node. The ratio of the two frequencies (614/480) gives a node capacitance of about 10.2 fF, which agrees with the extracted wires.
 
