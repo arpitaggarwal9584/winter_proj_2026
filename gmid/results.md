@@ -33,10 +33,9 @@ Each chart answers one design question:
 - g_m/g_ds, the intrinsic gain, is the highest gain one transistor can give.
 - f_T = g_m / (2 pi C_gg), the transit frequency, measures speed.
 
-![nFET charts](charts/nfet_gmid_charts.png)
-![pFET charts](charts/pfet_gmid_charts.png)
+![Design charts of the nFET and the pFET](../docs/images/gmid.png)
 
-The curves stop at 1e-4 uA/um and at 2 S/A because the script drops the points beyond those limits.
+The top row is the nFET and the bottom row is the pFET. The script draws the same data with a linear gain axis, which shows the gain peaks more clearly ([nFET](charts/nfet_gmid_charts.png), [pFET](charts/pfet_gmid_charts.png)). It drops the points below 1e-4 uA/um and below 2 S/A.
 
 ## Reading the nFET charts
 
@@ -144,7 +143,9 @@ The square law says that sqrt(I_D) is a straight line against V_GS. The slope of
 | Peak g_m/I_D, nFET (S/A) | 26.8 | 27.4 | 27.0 | 24.4 |
 | Peak g_m/I_D, pFET (S/A) | 31.7 | 30.1 | 30.5 | 25.1 |
 
-![Square-law check](charts/square_law_check.png)
+![Square-law check of the nFET](../docs/images/square.png)
+
+The figure shows the longest and the shortest nFET. All four lengths and the pFET are in [charts/square_law_check.png](charts/square_law_check.png).
 
 ### Where the square law holds
 
