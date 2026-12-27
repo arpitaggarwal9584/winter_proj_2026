@@ -6,7 +6,7 @@ Three analog circuits designed in the open SkyWater 130 nm process (SKY130), eac
 
 ## Results
 
-The layout columns include the capacitance of the drawn wires. "Worst case" is the worst of 15 points: five process corners, each at -40, 27 and 125 C.
+The layout columns include the capacitance of the drawn wires. "Worst case" is the worst of 15 points: five process corners, each at -40, 27 and 125 C, with a 1.8 V supply.
 
 **Two-stage op-amp** (1.8 V supply, 2 pF load)
 
@@ -19,6 +19,9 @@ The layout columns include the capacitance of the drawn wires. "Worst case" is t
 | CMRR / PSRR | >= 70 / 60 dB | 81.6 / 72.0 dB | not run |
 | Output swing | 0.35 to 1.45 V (revised) | 0.33 to 1.48 V | not run |
 | Offset, 3 sigma (schematic) | <= 5 mV | 4.4 mV | not run |
+| Power | | 244 uW | 246 uW |
+| Input range as a buffer | | 0.75 to 1.10 V | not run |
+| Settling to 1 % after a 0.4 V step, rising / falling | | 35 / 40 ns | not run |
 | Layout size | | 52 x 39 um | |
 
 The first swing target was 0.2 to 1.6 V. The design missed it, so the target was revised.
@@ -45,6 +48,16 @@ The full range of 200 to 800 MHz is covered at all 15 points.
 | Switching voltage | 0.893 V | not run |
 | Average delay | 39.5 ps | 44.3 ps |
 | Layout size | | 2.1 x 9.6 um |
+
+**Supply voltage** (layouts, worst of the 15 points at each supply)
+
+| Supply | Op-amp gain | Op-amp bandwidth | VCO points that cover 200 to 800 MHz |
+|---|---|---|---|
+| 1.62 V | 23.6 dB, fails | 5.5 MHz, fails | 8 of 15 |
+| 1.80 V | 70.6 dB | 20.2 MHz | 15 of 15 |
+| 1.98 V | 75.8 dB | 20.3 MHz | 15 of 15 |
+
+Both circuits accept a supply 10 % above 1.8 V, but not 10 % below it. The op-amp was tested with an input of 1.0 V. An input of 0.8 V brings its worst gain at 1.62 V up to 68.8 dB, still just below the target.
 
 **Layout checks.** All three layouts have no design rule errors (DRC), and each one matches its schematic (LVS). The reports are in [inverter/lvs](inverter/lvs), [opamp/layout/checks](opamp/layout/checks) and [vco/layout/checks](vco/layout/checks).
 
@@ -92,16 +105,19 @@ The tools are xschem (schematics), ngspice (simulation), Magic (layout) and Netg
 | `opamp` | `bash run_all.sh` | All schematic tests |
 | `opamp/layout` | `bash check_layout.sh` | DRC, LVS and wire capacitance |
 | `opamp` | `bash run_postlayout.sh` | Schematic against layout |
+| `opamp` | `bash run_supply.sh` | Operating point, input range and supply test |
 | `vco` | `bash run_corners_vco.sh` | Tuning curves at 15 points |
 | `vco` | `bash run_jitter_vco.sh` | Jitter |
 | `vco/layout` | `bash check_layout.sh vco_core` | DRC, LVS and wire capacitance |
 | `vco/layout` | `bash run_postlayout_vco.sh` | Tuning curve of the layout |
+| `vco/layout` | `bash run_supply_vco.sh` | Supply test |
 
 ## Limits
 
+- Neither the op-amp nor the VCO meets its targets at all points with a 1.62 V supply.
 - Wire resistance is not included.
 - The op-amp uses an ideal reference current that does not change with the corner.
-- Its worst-case gain and bandwidth pass by only 0.6 dB and 0.2 MHz.
+- At 1.8 V, its worst-case gain and bandwidth pass by only 0.6 dB and 0.2 MHz.
 - Jitter was simulated on the schematic, without flicker or supply noise.
 
 AI tools were used to speed up parts of the design, the scripts and the writing.

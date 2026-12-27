@@ -12,6 +12,8 @@ python3 - <<'P' || exit 1
 import os, re
 t = open("tb_vco_tune.spice").read(); p = re.sub(r"\n\+", " ", open(os.environ["PEX"]).read())
 body = re.search(r"(?ims)^\.subckt vco_core .*?\n(.*?)^\.ends", p).group(1).split("\n")
+# Magic calls the ring node n0 "x1/in". It gets its schematic name back, so the start-up line ".ic v(x1.n0)=0" finds it.
+body = [re.sub(r"(?<=\s)x1/in(?=\s|$)", "n0", l) for l in body]
 for i, l in enumerate(body):
     m = re.search(r"(?i)\bw=([\d.]+)", l)
     if l.startswith("X") and m: body[i] += " nrd={0:.4g} nrs={0:.4g}".format(0.29 / float(m.group(1)))

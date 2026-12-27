@@ -80,7 +80,7 @@ These values exclude wiring and drain junction capacitance. Wiring alone made th
 
 The three charts pull in different directions. Gain needs a long channel, speed needs a short channel and a low g_m/I_D, and low power needs a high g_m/I_D.
 
-The op-amp input pair shows one compromise. With L = 1 um at 15 S/A, the nFET gives a gain of 175 and an f_T of 0.70 GHz. The op-amp needs a bandwidth of only 20 MHz, so this speed is sufficient.
+The first design of the op-amp input pair shows one compromise. With L = 1 um at 15 S/A, the nFET gives a gain of 175 and an f_T of 0.70 GHz. The op-amp needs a bandwidth of only 20 MHz, so this speed is sufficient.
 
 The gain target sets the length. The op-amp needs 70 dB, or about 3200, from two stages. Each stage must then give about 56. A load with a similar r_o halves the gain of a stage. Each transistor therefore needs an intrinsic gain of about 110. The nFET reaches this at L of 0.5 to 1 um and 10 to 15 S/A.
 
