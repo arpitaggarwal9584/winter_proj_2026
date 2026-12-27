@@ -6,7 +6,7 @@ A five-stage ring oscillator in SKY130 with a 1.8 V supply. The control voltage 
 |---|---|
 | <img src="results/schematic_stage.png" width="220" alt="xschem schematic of one stage"> | ![Test bench](results/testbench.png) |
 
-![Complete VCO: bias pair, five stages and buffer](results/schematic_core.png)
+The complete VCO, with the bias pair, five stages and buffer, is in [results/schematic_core.png](results/schematic_core.png).
 
 ## Circuit and final sizes
 

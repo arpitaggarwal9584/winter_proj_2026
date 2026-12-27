@@ -39,7 +39,7 @@ The first swing target was 0.2 to 1.6 V. The design missed it, so the target was
 | RMS period jitter at 1.0 V (schematic) | | 1.59 ps | |
 | Layout size | | 12.1 x 15.1 um | |
 
-The full range of 200 to 800 MHz is covered at all 15 points.
+The full range of 200 to 800 MHz is covered at all 15 points with a 1.8 V supply.
 
 **CMOS inverter** (1.8 V supply, 10 fF load)
 
