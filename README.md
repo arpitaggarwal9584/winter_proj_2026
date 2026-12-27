@@ -45,6 +45,10 @@ The full range of 200 to 800 MHz is covered at all 15 points.
 
 **Layout checks.** All three layouts have no design rule errors (DRC), and each one matches its schematic (LVS). The reports are in [inverter/lvs](inverter/lvs), [opamp/layout/checks](opamp/layout/checks) and [vco/layout/checks](vco/layout/checks).
 
+## Why I did this project
+
+I am a second-year student with a strong interest in analog circuits and electronics. I wanted to go beyond the textbook, experiment, and see how circuits behave in practice. This was almost my first time simulating circuits in different software tools, and it is my first project at this level.
+
 ## Main design choices
 
 - **Sizes from gm/ID charts.** At the shortest length, the textbook square law predicts about 1.5 times the simulated current. The first op-amp sizes therefore came from simulated charts.
