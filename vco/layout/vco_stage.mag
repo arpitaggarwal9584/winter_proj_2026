@@ -1,0 +1,72 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798372235
+<< nwell >>
+rect 0 988 386 1780
+<< viali >>
+rect 369 2312 403 2368
+rect 369 272 403 328
+<< metal1 >>
+rect 0 2881 386 2961
+rect 139 2792 153 2844
+rect 233 2792 247 2844
+rect 252 2368 416 2380
+rect 252 2312 369 2368
+rect 403 2312 416 2368
+rect 252 2300 416 2312
+rect 90 1600 172 1900
+rect 214 1088 284 1140
+rect 176 880 210 1030
+rect 250 829 284 1088
+rect 214 760 284 829
+rect 91 400 172 680
+rect 252 328 416 340
+rect 252 272 369 328
+rect 403 272 416 328
+rect 252 260 416 272
+rect 139 76 153 128
+rect 233 76 247 128
+rect 0 -40 386 40
+<< via1 >>
+rect 153 2792 233 2844
+rect 153 76 233 128
+<< metal2 >>
+rect 0 2844 386 2858
+rect 0 2792 153 2844
+rect 233 2792 386 2844
+rect 0 2778 386 2792
+rect 0 128 386 142
+rect 0 76 153 128
+rect 233 76 386 128
+rect 0 62 386 76
+use sky130_fd_pr__nfet_01v8_VEW7B4  M1
+timestamp 1798372235
+transform 1 0 193 0 1 276
+box -246 -329 246 329
+use sky130_fd_pr__nfet_01v8_7QQFQW  M2
+timestamp 1798372235
+transform 1 0 193 0 1 760
+box -73 -157 73 157
+use sky130_fd_pr__pfet_01v8_32GU4M  M3
+timestamp 1798372235
+transform 1 0 193 0 1 1352
+box -109 -364 109 398
+use sky130_fd_pr__pfet_01v8_25J2QS  M4
+timestamp 1798372235
+transform 1 0 193 0 1 2340
+box -246 -634 246 634
+<< labels >>
+rlabel metal1 180 910 200 930 0 in
+port 1 nsew
+rlabel metal1 256 1040 276 1060 0 out
+port 2 nsew
+rlabel metal2 20 92 40 112 0 vctrl
+port 3 nsew
+rlabel metal2 20 2808 40 2828 0 vbp
+port 4 nsew
+rlabel metal1 60 -10 80 10 0 GND
+port 5 nsew
+rlabel metal1 60 2910 80 2930 0 VDD
+port 6 nsew
+<< end >>

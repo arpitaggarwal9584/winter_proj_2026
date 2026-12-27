@@ -13,3 +13,9 @@ check.txt
 /opamp/noise.txt
 /opamp/postlayout.txt
 /inverter/lvs_report.out
+/vco/tuning.txt
+/vco/vco_corners.txt
+/vco/jitter_vco.txt
+/vco/jitter_vco.png
+/vco/postlayout_vco.txt
+/vco/postlayout_vco.png

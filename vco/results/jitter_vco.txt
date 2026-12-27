@@ -1,0 +1,6 @@
+run                              periods  mean (ps)  jitter rms (ps)   % of T  after 100 T (ps)
+no noise (check)                    2444     1627.8            0.005   0.0003              0.01
+limiters + bias                     2444     1627.6            1.587   0.0975             13.08
+                                spectrum 10 MHz away from the tone: 112 dB below it, per Hz
+all transistors (upper limit)       2444     1627.7            3.105   0.1908             36.03
+                                spectrum 10 MHz away from the tone: 106 dB below it, per Hz
