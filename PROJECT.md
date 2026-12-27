@@ -82,7 +82,7 @@ The charts now give the first sizes of an amplifier. The op-amp needs a gain of 
 
 <img src="docs/images/opamp.png" width="80%" alt="Op-amp schematic">
 
-*The op-amp. Red transistors carry the signal and green ones set the currents*
+*The op-amp. M9 to M12 are dummies for the layout*
 
 M1 and M2 compare the two inputs. The mirror M3, M4 combines their currents at node X. M6 amplifies the voltage at X and drives the output. M5, M7 and M8 set the currents. The capacitor $`C_c`$ and the resistor $`R_z`$ keep the op-amp stable when its output is fed back to its input.
 
@@ -115,6 +115,10 @@ Each version corrected a failure that the one before it had exposed.
 **Random offset** exists because two transistors drawn alike never come out identical. The difference shrinks as their area grows \[Pelgrom\]. The larger transistors of V5 cut the offset to 4.4 mV in 200 random runs.
 
 **Output swing** missed its first target of 0.2 to 1.6 V. M6 and M7 need about 0.2 V each to work, and wider transistors helped by only about 0.06 V. The target was therefore changed to 0.35 to 1.45 V. The circuit itself was not improved here.
+
+<img src="docs/images/step_swing.png" width="85%" alt="Step response, and gain against output voltage">
+
+*Response to a 0.4 V step, and gain against output voltage. The swing ends where the gain has halved*
 
 ### Final sizes
 
@@ -152,7 +156,7 @@ A large capacitor sets the speed of the op-amp, so its wires matter little. A ri
 
 An odd number of inverters in a loop has no stable state, so it oscillates. Five plain SKY130 inverters run at 3.78 GHz, which is too fast and cannot be tuned. Two extra transistors in each stage therefore limit its current.
 
-<img src="docs/images/stage.png" width="40%" alt="One stage of the VCO">
+<img src="docs/images/stage.png" width="25%" alt="One stage of the VCO">
 
 *One stage. M1 and M4 limit the current of the inverter M2, M3*
 
@@ -173,6 +177,10 @@ The first limiters were too narrow. At the slowest point the ring reached only 7
 ### Jitter
 
 Jitter is the random variation of the period. The simulator adds no transistor noise by itself, so random current sources of the right strength were added. With the noise of the limiters and the bias, the period varies by 1.59 ps rms, or 0.10 %. An upper limit with the noise of all transistors is 3.11 ps. Flicker noise and supply noise are not included.
+
+<img src="docs/images/jitter.png" width="85%" alt="Spread of the period, error over many periods, and spectrum">
+
+*Spread of the period, error over many periods, and spectrum. This is a repeat run with new random noise, so its values (1.60 and 3.09 ps) differ slightly from the text*
 
 ### Layout and results
 
