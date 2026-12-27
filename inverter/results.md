@@ -45,10 +45,12 @@ Plots: `results/01` to `05` for W_p = 2 um, `results/06` to `10` for W_p = 3 um.
 
 **Layout** (`layout/inverter.mag`, drawn in Magic): the pFET sits above the nFET with the gates in line. Each device has a full guard ring (body contact): n+ in the n-well for the pFET, p+ in the substrate for the nFET.
 
-- Input: a vertical metal1 strip joins the two inner gate contacts.
-- Output: a metal1 path joins the two drains, routed to the left of the input strip.
-- Supplies: short local-interconnect (li) strips join each source to its own guard ring. The rings carry the `vdd` and `gnd` ports.
-- The two unused outer gate contacts are enlarged into metal1 pads, to meet the minimum-area rule.
+<img src="../docs/images/invlay.png" width="420" alt="Inverter layout with its parts numbered">
+
+- Input (3): a vertical metal1 strip joins the two inner gate contacts.
+- Output (4): a metal1 path joins the two drains, routed to the left of the input strip.
+- Supplies (5 to 7): short local-interconnect (li) strips join each source to its own guard ring. The rings carry the `vdd` and `gnd` ports.
+- The two unused outer gate contacts (8) are enlarged into metal1 pads, to meet the minimum-area rule.
 
 **DRC:** clean (`drc why` on the top cell reports no errors). The errors fixed on the way were a 0.02 um metal1 gap (minimum 0.14 um), a metal1 notch, and gate-contact squares below the minimum metal1 area.
 
