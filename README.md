@@ -1,6 +1,6 @@
 # SKY130 analog design: inverter, two-stage op-amp and ring VCO
 
-Three analog circuits designed in the open SkyWater 130 nm process (SKY130), each taken from schematic to a checked layout with free tools. All results come from simulation. No chip was made.
+Three analog circuits designed in the open SkyWater 130 nm process (SKY130), each taken from schematic to a checked layout with free tools. All results come from simulation. No chip was made. The full report is [a PDF of 29 pages](docs/SKY130_Analog_Design.pdf).
 
 ## Why I did this project
 
@@ -88,7 +88,7 @@ The wires cost the op-amp 4 % of its bandwidth and the ring 22 % of its frequenc
 | `vco/` | Schematic, test benches, layout, scripts | [results](vco/results.md), [mistakes and fixes](vco/design_history.md) |
 | `setup/` | Container settings that select SKY130 | |
 
-[PROJECT.md](PROJECT.md) covers the theory, the designs and the results in one document.
+[PROJECT.md](PROJECT.md) is a short version of the report that can be read on GitHub.
 
 ## Run it
 
