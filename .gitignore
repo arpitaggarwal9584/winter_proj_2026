@@ -4,8 +4,7 @@
 simulations/
 check.txt
 
-# Output files the test scripts write next to themselves.
-# The copies worth keeping are in each results/ or lvs/ folder.
+# test script output
 /opamp/results.txt
 /opamp/corners.txt
 /opamp/mc.txt

@@ -1,7 +1,6 @@
 #!/bin/bash
-# Compares the op-amp schematic with the layout, including the layout's wire capacitances.
-# Run layout/check_layout.sh first: it makes layout/checks/opamp_core_pex.spice.
-# Usage: bash run_postlayout.sh     (results go to postlayout.txt)
+# Op-amp schematic against layout, output in postlayout.txt
+# Run layout/check_layout.sh first
 cd "$(dirname "$0")" || exit 1
 PEX=$PWD/layout/checks/opamp_core_pex.spice
 OUT=$PWD/postlayout.txt
@@ -9,13 +8,12 @@ W=/tmp/postlayout
 [ -f "$PEX" ] || { echo "Run layout/check_layout.sh first"; exit 1; }
 rm -rf $W; mkdir -p $W/sch $W/lay
 
-# 1. Netlist every test bench, then make a second copy that uses the layout instead of the schematic.
+# netlists, with a second copy that uses the layout
 for t in ac rej tran swing; do
   xschem -n -s -q -x -o $W/sch tb_opamp_$t.sch > $W/xschem_$t.log 2>&1
   f=$W/sch/tb_opamp_$t.spice
   [ -f $f ] || { echo "Netlist failed for $t, see $W/xschem_$t.log"; exit 1; }
   sed -i '/^ *plot /d' $f
-  # Keep the pin order of the schematic, put the extracted layout between .subckt and .ends.
   head=$(grep -im1 '^\.subckt opamp_core ' $f)
   awk -v h="$head" 'tolower($1)==".subckt" && $2=="opamp_core" {print h; next} {print}' "$PEX" > $W/pex.spice
   awk -v p=$W/pex.spice 'tolower($1)==".subckt" && $2=="opamp_core" {while ((getline l < p) > 0) print l; skip=1}
@@ -23,7 +21,7 @@ for t in ac rej tran swing; do
   grep -q nfet_01v8_9LYA6Q $W/lay/tb_opamp_$t.spice || { echo "Could not insert the layout for $t"; exit 1; }
 done
 
-# 2. Run every bench for both versions.
+# simulations
 get() { awk -v k="$2" 'tolower($1)==k && $2=="=" {print $3; exit}' $1; }
 for v in sch lay; do
   for t in rej tran swing; do ngspice -b $W/$v/tb_opamp_$t.spice > $W/$v/$t.log 2>&1; done
@@ -35,7 +33,7 @@ for v in sch lay; do
   done > $W/$v/corners.txt
 done
 
-# 3. Print the tables.
+# tables
 row() { printf '%-34s %10.2f %10.2f\n' "$1" "$2" "$3"; }
 both() { row "$1" "$(get $W/sch/$2.log $3)" "$(get $W/lay/$2.log $3)"; }
 slew() { get $W/$1/tran.log $2 | awk '{print 0.2/$1/1e6}'; }

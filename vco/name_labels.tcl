@@ -1,7 +1,5 @@
-# name_labels.tcl: names the pin labels of the five VCO stages in vco_core.sch
-# Use: type   source /foss/designs/vco/name_labels.tcl   at the red xschem prompt.
-# It joins the stages in a loop: n0 -> n1 -> n2 -> n3 -> n4 -> n0.
-# A pin that already has a label gets it renamed. A pin without one gets a new label.
+# Names the nets of the five stages in vco_core.sch
+# Use in the xschem console: source /foss/designs/vco/name_labels.tcl
 proc vco_name_labels {} {
   set stages {}
   set labels {}
@@ -24,7 +22,6 @@ proc vco_name_labels {} {
     puts "Two stages have the same name: $stages. Give each its own name, then run this again."
     return
   }
-  # where each existing label sits
   foreach l $labels {
     set p [lrange [xschem instance_pin_coord $l name p] end-1 end]
     lappend at([expr {round([lindex $p 0])}],[expr {round([lindex $p 1])}]) $l

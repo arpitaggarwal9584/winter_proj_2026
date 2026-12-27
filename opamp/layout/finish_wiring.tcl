@@ -1,18 +1,16 @@
-# finish_wiring.tcl : draws all the remaining wiring of opamp_core and saves it.
-# Use in tkcon, with opamp_core open:   source /foss/designs/opamp/layout/finish_wiring.tcl
-# All numbers are in um; the commands are explained in helpers.tcl.
+# Draws the rest of the op-amp wiring. Run in Magic with opamp_core open. Numbers in um.
 
 if {![catch {cellname list window} w] && $w ne "" && [lsearch $w opamp_core] < 0} { error "Open opamp_core first: load opamp_core" }
 source /foss/designs/opamp/layout/helpers.tcl
 
-# 1. Input pair: vinp joins the four gates of M2 (P, A, X and vinn were drawn by hand)
+# input pair, vinp
 bar 11.48 0 11.6
 gvia 4.795 11.48
 gvia 6.085 11.48
 gvia 9.955 11.48
 gvia 11.245 11.48
 
-# 2. Mirror M3/M4: strips are VDD A VDD X VDD A VDD; the gates join A; metal3 posts bring A and X up from the pair
+# mirror M3, M4
 bar 25.0 4.1 11.8
 via 4.36 25.0
 via 11.52 25.0
@@ -36,7 +34,7 @@ post 10.0 14.8 27.0
 via2 10.0 14.8
 via2 10.0 27.0
 
-# 3. M6 and Rz: sources to VDD, drains to vout, gates to X; X also goes to one end of Rz
+# M6 and Rz
 via 20.57 28.25
 via 22.15 28.25
 via 23.73 28.25
@@ -60,7 +58,7 @@ via2 21.755 23.99
 fill m2 22.66 18.45 23.16 21.7
 fill via1 22.78 18.5 23.04 18.8
 
-# 4. M5, M7, M8: gates (and M8 drain) to iref, sources to GND, M7 drains to vout, M5 drain to P
+# M5, M7, M8
 bar 5.29 0 26.8
 gvia 3.215 5.29
 gvia 8.715 5.29
@@ -91,7 +89,7 @@ post 8.07 4.25 12.6
 via2 8.07 4.25
 via2 8.07 12.6
 
-# 5. vout post from M7 up to M6 and to Cc; the other end of Rz goes to the other plate of Cc
+# vout and Cc
 post 27.5 4.25 26.0
 via2 27.5 4.25
 via2 27.5 26.0
@@ -105,7 +103,7 @@ fill m3 32.7 8.7 33.3 9.3
 fill via3 32.82 8.82 33.18 9.18
 fill m4 32.7 8.7 33.3 11.5
 
-# 6. VDD rail on top, tied to the sources and n-wells of the pMOS blocks
+# VDD rail
 fill m2 0 34 52 36
 fill m2 0 -3 52 -1
 fill m1 2.455 29.7 3.5 30.265
@@ -123,7 +121,7 @@ fill m3 16 28.05 17 35.8
 fill via2 16.15 28.1 16.85 28.4
 fill via2 16.15 34.2 16.85 35.6
 
-# 7. GND rail at the bottom, tied to the guard rings, sources and dummies
+# GND rail
 fill m1 1.455 10.8 2.0 12.0
 fill m1 1.455 10.8 2.695 11.625
 fill viali 1.8 10.915 2.6 11.085
@@ -146,7 +144,7 @@ fill m1 22.66 5.585 23.16 10.185
 fill viali 22.73 5.685 23.09 5.855
 fill viali 22.73 9.915 23.09 10.085
 
-# 8. Pin names, needed for the LVS check
+# pins
 pin vinn m2 0.1 18.0
 pin vinp m2 0.1 11.4
 pin iref m2 0.1 5.2
