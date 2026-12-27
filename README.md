@@ -21,14 +21,14 @@ The layout columns include the capacitance of the drawn wires. "Worst case" is t
 | Phase margin | >= 60 deg | 66.2 deg | 65.3 deg |
 | Slew rate, rising / falling | >= 10 V/us | 14.7 / 16.3 V/us | not run |
 | CMRR / PSRR | >= 70 / 60 dB | 81.6 / 72.0 dB | not run |
-| Output swing | 0.35 to 1.45 V (revised) | 0.33 to 1.48 V | not run |
+| Output swing | 0.2 to 1.6 V | 0.33 to 1.48 V, missed | not run |
 | Offset, 3 sigma (schematic) | <= 5 mV | 4.4 mV | not run |
-| Power | | 244 uW | 246 uW |
+| Power | <= 500 uW | 244 uW | 246 uW |
 | Input range as a buffer | | 0.75 to 1.10 V | not run |
 | Settling to 1 % after a 0.4 V step, rising / falling | | 35 / 40 ns | not run |
 | Layout size | | 52 x 39 um | |
 
-The first swing target was 0.2 to 1.6 V. The design missed it, so the target was revised.
+All targets are met except the output swing. Its target was later revised to 0.35 to 1.45 V.
 
 <img src="docs/images/bode.png" width="620" alt="Gain and phase of the op-amp with bandwidth and phase margin marked">
 

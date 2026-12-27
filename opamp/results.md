@@ -32,13 +32,18 @@ The layout column includes the capacitance of every wire.
 | Slew rate, rising / falling | >= 10 V/us | 15.4 / 17.1 V/us | 14.7 / 16.3 V/us |
 | CMRR at 10 Hz | >= 70 dB | 83.2 dB | 81.6 dB |
 | PSRR at 10 Hz | >= 60 dB | 71.4 dB | 72.0 dB |
-| Output swing (gain within 6 dB) | 0.35 to 1.45 V, revised | 0.33 to 1.48 V | 0.33 to 1.48 V |
+| Output swing (gain within 6 dB) | 0.2 to 1.6 V, missed | 0.33 to 1.48 V | 0.33 to 1.48 V |
 | Offset, 3 sigma, 200 Monte Carlo runs | <= 5 mV | 4.4 mV | not run |
+| Power | <= 500 uW | 244 uW | 244 uW |
 | Input noise at 1 MHz | | 26 nV/rtHz | not run |
 
-The original swing target was 0.2 to 1.6 V, and the design does not meet it. M6 and M7 need about 0.2 V each to stay in saturation, and doubling the widths of M3 to M8 widened the swing by only about 0.06 V. The target was therefore revised.
+The output swing is the one target that the design does not meet. M6 and M7 need about 0.2 V each to stay in saturation, and doubling the widths of M3 to M8 widened the swing by only about 0.06 V. The target was therefore revised to 0.35 to 1.45 V.
 
 ![Gain and phase with bandwidth and phase margin marked](../docs/images/bode.png)
+
+![Step response, and gain against output voltage](../docs/images/step_swing.png)
+
+*Left: response to a 0.4 V step. Right: gain against output voltage. The swing ends where the gain has halved.*
 
 ## Operating point
 
