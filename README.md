@@ -74,9 +74,15 @@ Both circuits accept a supply 10 % above 1.8 V, but not 10 % below it. The op-am
 - **Current-limited ring stages.** Five plain inverters in a ring run at 3.78 GHz. Two extra transistors in each stage limit the current. They slow the ring to the target range and let a control voltage tune it.
 - **Stacked ring layout.** The first floorplan had long wires and ran at only 327 MHz. Stacking the transistors shortened the wires and gave 480 MHz.
 
-## What the layouts showed
+## What the layouts taught
 
-The wires cost the op-amp 4 % of its bandwidth and the ring 22 % of its frequency. They add 12 % to the inverter's delay. A 0.8 pF capacitor sets the op-amp's speed, so a few femtofarads of wire matter little. Each ring node has only about 8 fF, and its wires add 2 fF.
+- **Layout is part of the design.** The first ring layout passed DRC and LVS and was still far too slow. Those checks say that a layout is legal and correctly connected. Only a simulation with the wires included says whether it works.
+- **Small, fast circuits suffer most from wires.** A large capacitor sets the op-amp's speed, so the wires hardly matter there. A ring node is so small that its wires become a real part of the load. The ring needs a careful layout far more than the op-amp does.
+- **Placement matters more than wiring.** The slow ring was fixed by placing its transistors closer together. Once the blocks are far apart, no neat wiring can make up for it.
+- **Drawing a transistor can change the circuit.** Splitting the wide op-amp transistors into fingers upset the balance of the first stage, and one device had to be resized. Finger widths should be chosen before the final sizing.
+- **Margin has to be planned before layout.** The op-amp meets its targets after layout, but at the worst corner it only just does. A next version should aim well above the target from the start.
+
+The measured changes are in the results pages of the [inverter](inverter/results.md), the [op-amp](opamp/results.md) and the [VCO](vco/results.md).
 
 ## Where to find things
 
