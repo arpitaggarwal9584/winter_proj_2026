@@ -1,4 +1,4 @@
-# gm/ID characterisation of SKY130 transistors (Days 3-4)
+# gm/ID characterisation of SKY130 transistors
 
 An amplifier design starts with one question for every transistor: how wide and how long should it be? The textbook square law gives a rough answer for a real process. The gm/ID method replaces it with charts drawn from simulation. This page contains those charts for the SKY130 nFET and pFET, explains how to read them, and compares both devices with the square law.
 
@@ -74,13 +74,13 @@ Along one curve, f_T follows the current density. The density falls by several d
 
 At L = 0.15 um the curve flattens near 90 GHz. The carriers are close to their maximum velocity there, so extra overdrive adds little speed.
 
-These values exclude wiring and drain junction capacitance. Wiring alone made the Day 2 inverter 12 % slower. A common rule is to keep the circuit's working frequency below about a tenth of f_T.
+These values exclude wiring and drain junction capacitance. Wiring alone made the [inverter](../inverter/results.md) 12 % slower. A common rule is to keep the circuit's working frequency below about a tenth of f_T.
 
 ### Choosing a compromise
 
 The three charts pull in different directions. Gain needs a long channel, speed needs a short channel and a low g_m/I_D, and low power needs a high g_m/I_D.
 
-The op-amp input pair shows one compromise. With L = 1 um at 15 S/A, the nFET gives a gain of 175 and an f_T of 0.70 GHz. The op-amp needs a bandwidth of only 20 MHz, so this speed is sufficient.
+The first design of the op-amp input pair shows one compromise. With L = 1 um at 15 S/A, the nFET gives a gain of 175 and an f_T of 0.70 GHz. The op-amp needs a bandwidth of only 20 MHz, so this speed is sufficient.
 
 The gain target sets the length. The op-amp needs 70 dB, or about 3200, from two stages. Each stage must then give about 56. A load with a similar r_o halves the gain of a stage. Each transistor therefore needs an intrinsic gain of about 110. The nFET reaches this at L of 0.5 to 1 um and 10 to 15 S/A.
 
@@ -158,7 +158,7 @@ From 2 um to 0.15 um, k'n falls by 43 % and k'p by 35 %. Mobility degradation an
 
 ### The mobility ratio agrees with the inverter
 
-The ratio k'n/k'p is 3.5 at L = 2 um and 3.1 at L = 0.15 um. The Day 1 inverter, also at 0.15 um, gave about 3.3 from its rise and fall times. The two estimates agree within about 10 %. Both use the same SKY130 models, so this checks the method and not the silicon.
+The ratio k'n/k'p is 3.5 at L = 2 um and 3.1 at L = 0.15 um. The [inverter](../inverter/results.md), also at 0.15 um, gave about 3.3 from its rise and fall times. The two estimates agree within about 10 %. Both use the same SKY130 models, so this checks the method and not the silicon.
 
 ### The threshold changes with length
 
