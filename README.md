@@ -2,9 +2,13 @@
 
 Three analog circuits designed in the open SkyWater 130 nm process (SKY130), each taken from schematic to a checked layout with free tools. All results come from simulation. No chip was made.
 
-![Layouts of the three circuits, not to the same scale](docs/images/layouts.png)
+## Why I did this project
+
+I am a second-year student with a strong interest in analog circuits and electronics. I wanted to go beyond the textbook, experiment, and see how circuits behave in practice. This was almost my first time simulating circuits in different software tools, and it is my first project at this level.
 
 ## Results
+
+![Layouts of the three circuits, not to the same scale](docs/images/layouts.png)
 
 The layout columns include the capacitance of the drawn wires. "Worst case" is the worst of 15 points: five process corners, each at -40, 27 and 125 C, with a 1.8 V supply.
 
@@ -60,10 +64,6 @@ The full range of 200 to 800 MHz is covered at all 15 points with a 1.8 V supply
 Both circuits accept a supply 10 % above 1.8 V, but not 10 % below it. The op-amp was tested with an input of 1.0 V. An input of 0.8 V brings its worst gain at 1.62 V up to 68.8 dB, still just below the target.
 
 **Layout checks.** All three layouts have no design rule errors (DRC), and each one matches its schematic (LVS). The reports are in [inverter/lvs](inverter/lvs), [opamp/layout/checks](opamp/layout/checks) and [vco/layout/checks](vco/layout/checks).
-
-## Why I did this project
-
-I am a second-year student with a strong interest in analog circuits and electronics. I wanted to go beyond the textbook, experiment, and see how circuits behave in practice. This was almost my first time simulating circuits in different software tools, and it is my first project at this level.
 
 ## Main design choices
 
