@@ -28,7 +28,7 @@ Three lines per day: what was done, what broke, and the first task for tomorrow.
 
 ## Days 10 to 13 (22 to 26 December)
 
-- **Done:** placed the eight blocks in Magic and wired them; DRC clean, LVS matches; the post-layout simulation shows the layout about 4 % slower (24.9 MHz against 26.0 MHz) and still within the targets at all corners. A script by Claude drew the first version of the wiring. That wiring was removed and drawn again by hand with typed commands, to learn how it works.
+- **Done:** placed the eight blocks in Magic and wired them; DRC clean, LVS matches; the post-layout simulation shows the layout about 4 % slower (24.9 MHz against 26.0 MHz) and still within the targets at all corners. A script drew the first version of the wiring. That wiring was removed and drawn again with typed commands.
 - **Broke:** M5 was placed on top of M8; M7 was first created with one finger instead of seven; a metal 2 bar was 0.08 um too high to cover its vias; pressing the space bar in Magic switched tools and stopped the zoom keys.
 - **Next:** current-starved ring VCO (Day 14).
 
