@@ -2,6 +2,8 @@
 
 ## Setup
 
+<img src="results/schematic.png" width="300" alt="xschem schematic of the inverter">
+
 - Process: SKY130A, 1.8 V devices (`nfet_01v8`, `pfet_01v8`), typical corner (tt), 27 C
 - Supply: VDD = 1.8 V
 - Sizes: L = 0.15 um for both; W_n = 1 um; W_p = 2 um, then 3 um
@@ -81,7 +83,7 @@ Plots: `results/11` (LVS), `results/12` (measurements), `results/13` (waveforms)
 1. **The layout is about 12 % slower.** The wiring adds about 1.4 fF from the output to the two rails, which the transistors must also charge and discharge.
 2. **The rise is smaller than a naive estimate.** Dividing 1.9 fF by the 10 fF load predicts about 19 %. The output already carried more than 10 fF before the wiring was added, because the transistors' own drain junctions and gate overlaps load it too. So the same extra capacitance is a smaller fraction of the total.
 3. **The out-to-in capacitance counts almost double** (the Miller effect). Input and output swing in opposite directions, so this capacitor sees close to twice the voltage change. It also makes the overshoot past the rails at each input edge slightly larger.
-4. **The schematic delays here are 1 to 2 ps below the Day 1 values.** The Day 1 xschem netlist also included a small source and drain series resistance (`nrd`, `nrs`), which Magic's extraction does not produce. Both versions in this comparison leave it out, so the comparison stays like for like.
+4. **The schematic delays here are 1 to 2 ps below the values in the first table.** That xschem netlist also included a small source and drain series resistance (`nrd`, `nrs`), which Magic's extraction does not produce. Both versions in this comparison leave it out, so the comparison stays like for like.
 
 ## Comparison with Sedra and Smith
 

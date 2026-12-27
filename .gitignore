@@ -12,6 +12,9 @@ check.txt
 /opamp/mc_summary.txt
 /opamp/noise.txt
 /opamp/postlayout.txt
+/opamp/operating_point.txt
+/opamp/supply.txt
+/vco/supply_vco.txt
 /inverter/lvs_report.out
 /vco/tuning.txt
 /vco/vco_corners.txt
