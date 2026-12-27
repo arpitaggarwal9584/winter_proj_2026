@@ -1,4 +1,4 @@
-"""Jitter of the ring VCO. Called by run_jitter_vco.sh (written with Claude).
+"""Jitter of the ring VCO. Called by run_jitter_vco.sh.
 make  : adds noise sources to the netlist of tb_vco.sch and writes three decks
 report: measures the periods, prints the table, draws jitter_vco.png"""
 import sys

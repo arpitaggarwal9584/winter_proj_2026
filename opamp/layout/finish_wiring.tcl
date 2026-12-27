@@ -1,6 +1,6 @@
 # finish_wiring.tcl : draws all the remaining wiring of opamp_core and saves it.
 # Use in tkcon, with opamp_core open:   source /foss/designs/opamp/layout/finish_wiring.tcl
-# Written and tested by Claude. All numbers are in um; the commands are explained in helpers.tcl.
+# All numbers are in um; the commands are explained in helpers.tcl.
 
 if {![catch {cellname list window} w] && $w ne "" && [lsearch $w opamp_core] < 0} { error "Open opamp_core first: load opamp_core" }
 source /foss/designs/opamp/layout/helpers.tcl

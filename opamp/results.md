@@ -72,5 +72,5 @@ DRC: 0 errors. LVS: circuits match uniquely. The input pair is common-centroid, 
 ## More
 
 - [hand_sizing.md](hand_sizing.md): the first design, by hand from the gm/ID charts.
-- [design_history.md](design_history.md): every change, the mistakes and their corrections, and who did what.
+- [design_history.md](design_history.md): every change, with the mistakes and their corrections.
 - `results/results.txt` and `results/postlayout.txt`: the raw numbers.

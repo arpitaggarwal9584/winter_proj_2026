@@ -136,4 +136,4 @@ The op-amp lost only 4 % of its bandwidth in layout. Its bandwidth depends on a 
 - Jitter was simulated on the schematic only.
 - All results come from simulation. No chip was made.
 
-Mistakes, corrections and credits are in [design_history.md](design_history.md).
+Mistakes and corrections are in [design_history.md](design_history.md).

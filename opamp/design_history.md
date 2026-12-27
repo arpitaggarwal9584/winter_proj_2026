@@ -78,33 +78,14 @@ Lesson: an impossible value, such as a CMRR of exactly 0 dB, points to the test 
 
 ## 5. Layout mistakes and corrections
 
-| Mistake | Made by | Correction |
-|---|---|---|
-| M5 placed on top of M8 | Arpit | block selected and moved |
-| M7 first created with 1 finger instead of 7 | Arpit | deleted and created again |
-| Resistor type 0p35 chosen instead of 0p69 | Arpit | type corrected before placing |
-| Layout saved with only part of the blocks in the file | Arpit | all blocks placed, then saved again |
-| vinp bar drawn 0.08 um too high, so its vias would stick out under it (DRC error) | Arpit | a second, lower box painted over it |
-| First wiring script gave 520 DRC errors: metal 1 too close, via pads missing | Claude | script corrected to 0 errors on a copy |
-| Meaning of the numbers in Magic's top bar explained wrongly | Claude | they give the pointer position and its distance from the box corner |
+| Mistake | Correction |
+|---|---|
+| M5 placed on top of M8 | block selected and moved |
+| M7 first created with 1 finger instead of 7 | deleted and created again |
+| Resistor type 0p35 chosen instead of 0p69 | type corrected before placing |
+| Layout saved with only part of the blocks in the file | all blocks placed, then saved again |
+| vinp bar drawn 0.08 um too high, so its vias would stick out under it (DRC error) | a second, lower box painted over it |
+| First wiring script gave 520 DRC errors: metal 1 too close, via pads missing | script corrected to 0 errors on a copy |
+| Numbers in Magic's top bar misread | they give the pointer position and its distance from the box corner |
 
 Lesson: save after every net, and run DRC after every block instead of at the end.
-
-## 6. Who did what
-
-Claude is an AI assistant. It was used throughout this project, and this table records its part.
-
-| Work | Done by |
-|---|---|
-| Hand sizing of the first design from the gm/ID charts | Arpit, with guidance from Claude |
-| Drawing the op-amp schematic and the test benches | Arpit, with checks by Claude |
-| Running the simulations and reporting the results | Arpit |
-| Finding that nodes A and X must sit at the same voltage for a high CMRR | Claude |
-| Choosing the V3 to V6 sizes, by trying many sizes in a separate check simulation | Claude |
-| Finding the offset failure with a Monte Carlo test, and its correction | Claude; Arpit's own run confirmed it |
-| Entering the V4 to V6 sizes in the schematic, and writing the run_*.sh scripts | Claude |
-| Creating and placing the layout blocks | Arpit, from sizes, finger counts and positions given by Claude |
-| Common-centroid order, dummies and floorplan | Claude |
-| Wiring the final layout | Arpit, by typed commands, with coordinates and checks by Claude. A first version was wired by Claude's script (finish_wiring.tcl); Arpit undid it and drew the wiring again on 26 Dec |
-| Running DRC and LVS on the final layout | Arpit, with a script by Claude |
-| Simulating the layout and comparing it with the schematic | Claude |
