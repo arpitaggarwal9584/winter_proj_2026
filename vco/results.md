@@ -2,7 +2,11 @@
 
 A five-stage ring oscillator in SKY130 with a 1.8 V supply. The control voltage vctrl sets the current in every stage, and so sets the frequency. The target is a tuning range of 200 to 800 MHz.
 
-![One stage](results/vco_stage.png)
+| One stage | Test bench |
+|---|---|
+| <img src="results/schematic_stage.png" width="220" alt="xschem schematic of one stage"> | ![Test bench](results/testbench.png) |
+
+![Complete VCO: bias pair, five stages and buffer](results/schematic_core.png)
 
 ## Circuit and final sizes
 
