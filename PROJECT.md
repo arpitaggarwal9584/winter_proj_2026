@@ -43,20 +43,20 @@ The figures with a dark background are screenshots of the original simulation ru
 
 ### 1.2 Circuit and sizing
 
-The inverter has an nFET that pulls the output down and a pFET that pulls it up (Figure 1.1). Sizes in this document are written as width over length, both in micrometres. The supply $V_{DD}$ is 1.8 V and the load is 10 fF.
+The inverter has an nFET that pulls the output down and a pFET that pulls it up (Figure 1.1). Sizes in this document are written as width over length, both in micrometres. The supply $`V_{DD}`$ is 1.8 V and the load is 10 fF.
 
 <img src="docs/images/inv.png" width="45%" alt="Figure 1.1">
 
 *Figure 1.1:* The inverter with its final sizes
 
-Electrons move faster than holes, so a pFET must be wider than an nFET to carry the same current \[Sedra, p. 1118; Razavi, p. 298\]. The first version used a pFET width $W_p$ of 2 µm. Its output rose 1.64 times more slowly than it fell. Widening the pFET to 3 µm brought this ratio down to 1.13. Figure 1.2 shows the simulation of the wider version.
+Electrons move faster than holes, so a pFET must be wider than an nFET to carry the same current \[Sedra, p. 1118; Razavi, p. 298\]. The first version used a pFET width $`W_p`$ of 2 µm. Its output rose 1.64 times more slowly than it fell. Widening the pFET to 3 µm brought this ratio down to 1.13. Figure 1.2 shows the simulation of the wider version.
 
 <img src="docs/images/sim_inv_vtc.png" width="49%" alt="Figure 1.2">
 <img src="docs/images/sim_inv_tran.png" width="49%" alt="Figure 1.2">
 
-*Figure 1.2:* Simulation of the inverter with $W_p=3$ µm. Left: output against input. Right: input pulse and output against time
+*Figure 1.2:* Simulation of the inverter with $`W_p=3`$ µm. Left: output against input. Right: input pulse and output against time
 
-The width also moves the switching voltage $V_M$, the input at which input and output are equal (Figure 1.3). It rose from 0.872 V to 0.893 V, which is 7 mV below half the supply.
+The width also moves the switching voltage $`V_M`$, the input at which input and output are equal (Figure 1.3). It rose from 0.872 V to 0.893 V, which is 7 mV below half the supply.
 
 <img src="docs/images/vtc.png" width="65%" alt="Figure 1.3">
 
@@ -68,31 +68,31 @@ The textbook formulas use the square law. In this model the current of a transis
 
 $$I_D=\tfrac12 k'\frac WL (V_{GS}-V_t)^2 . \qquad (1.1)$$
 
-Here $V_{GS}$ is the gate-to-source voltage, and $V_t$ is the threshold, the gate voltage at which the transistor begins to conduct strongly. The factor $k'$ describes how much current the process gives. The subscripts $n$ and $p$ mark the two transistor types. For a length of 0.15 µm, a fit to simulated data gives $k'_n=125$ and $k'_p=40$ µA/V², with $V_{tn}=0.56$ V and $|V_{tp}|=0.65$ V.
+Here $`V_{GS}`$ is the gate-to-source voltage, and $`V_t`$ is the threshold, the gate voltage at which the transistor begins to conduct strongly. The factor $`k'`$ describes how much current the process gives. The subscripts $`n`$ and $`p`$ mark the two transistor types. For a length of 0.15 µm, a fit to simulated data gives $`k'_n=125`$ and $`k'_p=40`$ µA/V², with $`V_{tn}=0.56`$ V and $`|V_{tp}|=0.65`$ V.
 
-**Switching voltage.** Equating the two currents at $V_{in}=V_{out}=V_M$ gives \[Sedra, p. 1120\]
+**Switching voltage.** Equating the two currents at $`V_{in}=V_{out}=V_M`$ gives \[Sedra, p. 1120\]
 
 $$V_M=\frac{r (V_{DD}-|V_{tp}|)+V_{tn}}{1+r},\qquad r=\sqrt{\frac{k'_pW_p}{k'_nW_n}} . \qquad (1.2)$$
 
-With $W_n=1$ µm, the ratio $r$ is 0.80 for the first pFET and 0.98 for the second.
+With $`W_n=1`$ µm, the ratio $`r`$ is 0.80 for the first pFET and 0.98 for the second.
 
-**Noise margins.** A noise margin is the disturbance that a logic level tolerates. For a balanced inverter, both margins equal $(3V_{DD}+2V_t)/8$ \[Sedra, p. 1119\]. The average threshold of 0.60 V gives 0.825 V.
+**Noise margins.** A noise margin is the disturbance that a logic level tolerates. For a balanced inverter, both margins equal $`(3V_{DD}+2V_t)/8`$ \[Sedra, p. 1119\]. The average threshold of 0.60 V gives 0.825 V.
 
-**Delay.** The propagation delay is the time from the input crossing half the supply to the output crossing it. $t_{PHL}$ is the delay of a falling output and $t_{PLH}$ of a rising one. The capacitance $C$ at the output must lose half of its charge, so \[Sedra, pp. 1130 to 1131\]
+**Delay.** The propagation delay is the time from the input crossing half the supply to the output crossing it. $`t_{PHL}`$ is the delay of a falling output and $`t_{PLH}`$ of a rising one. The capacitance $`C`$ at the output must lose half of its charge, so \[Sedra, pp. 1130 to 1131\]
 
 $$t_{PHL}=\frac{\alpha_n C}{k'_n(W/L)_nV_{DD}},\qquad \alpha_n=\frac{2}{\frac74-\frac{3V_{tn}}{V_{DD}}+\left(\frac{V_{tn}}{V_{DD}}\right)^2} . \qquad (1.3)$$
 
-The simulated delay grows by 2.1 ps for each extra femtofarad of load. Its value at zero load shows that the transistors add 5.4 fF of their own, so $C=15.4$ fF for the falling edge. For the rising edge $C$ is 14.3 fF. Table 1.1 compares the results.
+The simulated delay grows by 2.1 ps for each extra femtofarad of load. Its value at zero load shows that the transistors add 5.4 fF of their own, so $`C=15.4`$ fF for the falling edge. For the rising edge $`C`$ is 14.3 fF. Table 1.1 compares the results.
 
 | Quantity | By hand | Simulated | Hand error |
 |---|---|---|---|
-| $V_M$, $W_p=2$ µm | 0.823 V | 0.872 V | −6 % |
-| $V_M$, $W_p=3$ µm | 0.853 V | 0.893 V | −4 % |
+| $`V_M`$, $`W_p=2`$ µm | 0.823 V | 0.872 V | −6 % |
+| $`V_M`$, $`W_p=3`$ µm | 0.853 V | 0.893 V | −4 % |
 | Noise margins, low / high | 0.825 / 0.825 V | 0.765 / 0.781 V | +8 / +6 % |
-| $t_{PHL}$, instant input edge | 22.4 ps | 33.1 ps | −32 % |
-| $t_{PLH}$, instant input edge | 24.7 ps | 29.0 ps | −15 % |
+| $`t_{PHL}`$, instant input edge | 22.4 ps | 33.1 ps | −32 % |
+| $`t_{PLH}`$, instant input edge | 24.7 ps | 29.0 ps | −15 % |
 
-*Table 1.1:* Textbook predictions and simulation. Margins and delays are for $W_p=3$ µm
+*Table 1.1:* Textbook predictions and simulation. Margins and delays are for $`W_p=3`$ µm
 
 The voltages agree well. The delays do not, and the cause is the current. At the full gate voltage of 1.8 V, the square law predicts 643 µA for each micrometre of nFET width. The simulated current is 431 µA. In a short transistor the electric field is so strong that the carriers reach a maximum speed. This effect is called velocity saturation \[Sedra, p. 1172; Razavi, p. 292\].
 
@@ -118,20 +118,20 @@ The layout is 12 % slower than the schematic (Figure 1.4). The average delay 
 
 ## 2. Transistor characterisation
 
-One value of $k'$ and one threshold cannot describe a short transistor. This section replaces them with charts made from simulation, which later set the first sizes of the op-amp.
+One value of $`k'`$ and one threshold cannot describe a short transistor. This section replaces them with charts made from simulation, which later set the first sizes of the op-amp.
 
 ### 2.1 The gm/ID method
 
-The transconductance $g_m$ is the change in drain current for each volt of change at the gate. The ratio $g_m/I_D$ states how much transconductance a transistor gives for its current. Its unit is siemens per ampere (S/A). The method takes this ratio as the main design choice \[Jespers\].
+The transconductance $`g_m`$ is the change in drain current for each volt of change at the gate. The ratio $`g_m/I_D`$ states how much transconductance a transistor gives for its current. Its unit is siemens per ampere (S/A). The method takes this ratio as the main design choice \[Jespers\].
 
 - A **low** ratio, about 5 S/A, means a gate voltage far above the threshold. The transistor is small and fast but uses more current.
 - A **high** ratio, above about 20 S/A, means a gate voltage below the threshold. The transistor saves current but is wide and slow.
 
 Both transistor types, each 5 µm wide, were swept at four lengths with 0.9 V from drain to source. Figure 2.1 shows three quantities for each.
 
-- The current density $I_D/W$ gives the width needed for a chosen current.
-- The intrinsic gain $g_m/g_{ds}$ is the highest gain that one transistor can give. The output conductance $g_{ds}$ measures how much the drain voltage disturbs the current.
-- The transit frequency $f_T$ measures speed. It is $g_m$ divided by $2\pi$ times the gate capacitance.
+- The current density $`I_D/W`$ gives the width needed for a chosen current.
+- The intrinsic gain $`g_m/g_{ds}`$ is the highest gain that one transistor can give. The output conductance $`g_{ds}`$ measures how much the drain voltage disturbs the current.
+- The transit frequency $`f_T`$ measures speed. It is $`g_m`$ divided by $`2\pi`$ times the gate capacitance.
 
 <img src="docs/images/gmid.png" width="85%" alt="Figure 2.1">
 
@@ -149,24 +149,24 @@ Both transistor types, each 5 µm wide, were swept at four lengths with 0.9 
 
 ### 2.3 Where the square law fails
 
-The square law predicts $g_m/I_D=2/V_{OV}$, where the overdrive $V_{OV}$ is $V_{GS}-V_t$. Figure 2.2 tests this. The long transistor stays within 13 % of the prediction from 0.3 to 0.5 V. The short one is 25 to 31 % below it. Near the threshold the formula grows without limit, but the simulated ratio levels off at 24 to 32 S/A. A usual upper limit is about 30 S/A \[Jespers, p. 10\].
+The square law predicts $`g_m/I_D=2/V_{OV}`$, where the overdrive $`V_{OV}`$ is $`V_{GS}-V_t`$. Figure 2.2 tests this. The long transistor stays within 13 % of the prediction from 0.3 to 0.5 V. The short one is 25 to 31 % below it. Near the threshold the formula grows without limit, but the simulated ratio levels off at 24 to 32 S/A. A usual upper limit is about 30 S/A \[Jespers, p. 10\].
 
 <img src="docs/images/square.png" width="70%" alt="Figure 2.2">
 
 *Figure 2.2:* Square-law prediction and simulation for the nFET
 
-The fitted parameters in Table 2.1 show the same failure. A textbook treats $k'$ and $V_t$ as constants of the process, but here both change with length.
+The fitted parameters in Table 2.1 show the same failure. A textbook treats $`k'`$ and $`V_t`$ as constants of the process, but here both change with length.
 
-| Parameter | $L=2$ µm | 1 µm | 0.5 µm | 0.15 µm |
+| Parameter | $`L=2`$ µm | 1 µm | 0.5 µm | 0.15 µm |
 |---|---|---|---|---|
-| $k'_n$ (µA/V²) | 219 | 208 | 193 | 125 |
-| $k'_p$ (µA/V²) | 62 | 62 | 58 | 40 |
-| $V_{tn}$, fitted (V) | 0.53 | 0.56 | 0.58 | 0.56 |
-| $\vert V_{tp}\vert$, fitted (V) | 1.00 | 0.98 | 0.94 | 0.65 |
+| $`k'_n`$ (µA/V²) | 219 | 208 | 193 | 125 |
+| $`k'_p`$ (µA/V²) | 62 | 62 | 58 | 40 |
+| $`V_{tn}`$, fitted (V) | 0.53 | 0.56 | 0.58 | 0.56 |
+| $`\vert V_{tp}\vert`$, fitted (V) | 1.00 | 0.98 | 0.94 | 0.65 |
 
 *Table 2.1:* Square-law parameters fitted at overdrives of 0.2 to 0.5 V
 
-The ratio $k'_n/k'_p$ is 3.1 at 0.15 µm. The rise and fall times of the first inverter gave about 3.3 for the same ratio. The two estimates agree, although both rest on the same models.
+The ratio $`k'_n/k'_p`$ is 3.1 at 0.15 µm. The rise and fall times of the first inverter gave about 3.3 for the same ratio. The two estimates agree, although both rest on the same models.
 
 > **Key idea.** The charts replace the square law as the source of transistor sizes. The threshold of the long pFET also matters for design. It takes about 1 V of a 1.8 V supply and limits how many transistors can be stacked.
 
@@ -184,8 +184,8 @@ The circuit is the standard two-stage CMOS op-amp \[Sedra, p. 997\], shown in F
 
 - **First stage.** M1 and M2 compare the inputs. The mirror M3, M4 copies the current of one side to the other, so node X carries the full difference \[Razavi, p. 481\].
 - **Second stage.** M6 amplifies the voltage at X and drives the output.
-- **Bias.** M8 receives a reference current $I_{ref}$. M5 and M7 copy it.
-- **Compensation.** The capacitor $C_c$ and the resistor $R_z$ keep the op-amp stable in feedback.
+- **Bias.** M8 receives a reference current $`I_{ref}`$. M5 and M7 copy it.
+- **Compensation.** The capacitor $`C_c`$ and the resistor $`R_z`$ keep the op-amp stable in feedback.
 
 The main targets concern gain, speed and stability. The **unity-gain bandwidth** is the frequency at which the gain has fallen to 1. The **phase margin** measures the distance from oscillation when the output is fed back to the input. A value of 60° or more gives a calm response \[Razavi, p. 622\]. The **slew rate** is the fastest slope the output can reach.
 
@@ -193,31 +193,31 @@ The main targets concern gain, speed and stability. The **unity-gain bandwidth**
 
 The load of 2 pF and the targets fix the sizes in a short chain of steps.
 
-1.  $C_c=0.7$ pF. A common rule asks for at least 0.22 times the load, which is 0.44 pF.
+1.  $`C_c=0.7`$ pF. A common rule asks for at least 0.22 times the load, which is 0.44 pF.
 
-2.  The bandwidth is $f_t=g_{m1}/(2\pi C_c)$, which follows from the Miller effect of $C_c$ \[Sedra, p. 1003; Razavi, p. 627\]. A target of 20 MHz needs $g_{m1}=88$ µS.
+2.  The bandwidth is $`f_t=g_{m1}/(2\pi C_c)`$, which follows from the Miller effect of $`C_c`$ \[Sedra, p. 1003; Razavi, p. 627\]. A target of 20 MHz needs $`g_{m1}=88`$ µS.
 
 3.  The chart value of 15 S/A at a length of 1 µm gives M1 a current of 6 µA and a width of 4 µm.
 
-4.  M6 needs $g_{m6}=880$ µS, ten times $g_{m1}$, so that its own delay does not spoil the phase margin. At 10 S/A it carries 88 µA.
+4.  M6 needs $`g_{m6}=880`$ µS, ten times $`g_{m1}`$, so that its own delay does not spoil the phase margin. At 10 S/A it carries 88 µA.
 
-5.  The predicted gain is the product of the two stage gains, $g_{m1}(r_{o2} \parallel r_{o4}) g_{m6}(r_{o6} \parallel r_{o7})$ \[Sedra, pp. 999 to 1000\]. Here $r_o=1/g_{ds}$ is the output resistance of a transistor. The charts give about 8400, or 78 dB.
+5.  The predicted gain is the product of the two stage gains, $`g_{m1}(r_{o2} \parallel r_{o4}) g_{m6}(r_{o6} \parallel r_{o7})`$ \[Sedra, pp. 999 to 1000\]. Here $`r_o=1/g_{ds}`$ is the output resistance of a transistor. The charts give about 8400, or 78 dB.
 
-Table 3.1 compares this design with its first simulations. The formulas were close, but every error pointed the same way. The hand design aimed at 20 MHz with no margin, and the parasitic capacitance it ignored took the rest. Raising $I_{ref}$ to 15 µA brought the bandwidth to 20.7 MHz (Figure 3.2).
+Table 3.1 compares this design with its first simulations. The formulas were close, but every error pointed the same way. The hand design aimed at 20 MHz with no margin, and the parasitic capacitance it ignored took the rest. Raising $`I_{ref}`$ to 15 µA brought the bandwidth to 20.7 MHz (Figure 3.2).
 
 | Quantity | Formula | By hand | Simulated |
 |---|---|---|---|
 | DC gain | two stage gains, multiplied | 78 dB | 75.2 dB |
-| Bandwidth $f_t$ | $g_{m1}/(2\pi C_c)$ | 20 MHz | 18.0 MHz |
-| Phase margin | $90^\circ-\tan^{-1}\frac{f_t}{f_{P2}}-\tan^{-1}\frac{f_t}{f_Z}$ | 68° | 64.5° |
-| Slew rate, $I_{ref}=15$ µA | $I_5/C_c$ | 21.4 V/µs | 18.6 V/µs |
+| Bandwidth $`f_t`$ | $`g_{m1}/(2\pi C_c)`$ | 20 MHz | 18.0 MHz |
+| Phase margin | $`90^\circ-\tan^{-1}\frac{f_t}{f_{P2}}-\tan^{-1}\frac{f_t}{f_Z}`$ | 68° | 64.5° |
+| Slew rate, $`I_{ref}=15`$ µA | $`I_5/C_c`$ | 21.4 V/µs | 18.6 V/µs |
 
-*Table 3.1:* Hand analysis \[Sedra, pp. 1000 to 1007\] and simulation of the early versions. $f_{P2}=70$ MHz is the second pole, set by $g_{m6}$ and the load, and $f_Z=200$ MHz is the zero, set by $g_{m6}$ and $C_c$
+*Table 3.1:* Hand analysis \[Sedra, pp. 1000 to 1007\] and simulation of the early versions. $`f_{P2}=70`$ MHz is the second pole, set by $`g_{m6}`$ and the load, and $`f_Z=200`$ MHz is the zero, set by $`g_{m6}`$ and $`C_c`$
 
 <img src="docs/images/sim_ac_gain.png" width="49%" alt="Figure 3.2">
 <img src="docs/images/sim_ac_phase.png" width="49%" alt="Figure 3.2">
 
-*Figure 3.2:* Simulated gain (left) and phase (right) of version 2, with $I_{ref}=15$ µA
+*Figure 3.2:* Simulated gain (left) and phase (right) of version 2, with $`I_{ref}=15`$ µA
 
 ### 3.3 From version 1 to version 6
 
@@ -226,15 +226,15 @@ Each version corrected a failure that the one before it had exposed (Table 3.2)
 |   | Change and reason | Gain | UGB | PM | CMRR | PSRR |
 |---|---|---|---|---|---|---|
 | V1 | First simulation of the hand design | 75.2 | 18.0 | 64.5 | – | – |
-| V2 | $I_{ref}$ from 12 to 15 µA: bandwidth too low | 74.0 | 20.7 | 64.1 | – | – |
-| V3 | $C_c$ to 0.55 pF, $R_z$ added: bandwidth fails at 125 °C | 74.0 | 25.7 | 66.3 | 61.5 | 76.2 |
+| V2 | $`I_{ref}`$ from 12 to 15 µA: bandwidth too low | 74.0 | 20.7 | 64.1 | – | – |
+| V3 | $`C_c`$ to 0.55 pF, $`R_z`$ added: bandwidth fails at 125 °C | 74.0 | 25.7 | 66.3 | 61.5 | 76.2 |
 | V4 | Wider M1 to M4: CMRR too low | 75.5 | 27.3 | 67.5 | 71.7 | 73.2 |
 | V5 | Much larger M1 to M4: random offset too high | 76.2 | 26.7 | 65.6 | 76.0 | 76.8 |
-| V6 | Fingers, dummies and real $C_c$, $R_z$ for the layout | 74.5 | 26.0 | 65.8 | 83.2 | 71.4 |
+| V6 | Fingers, dummies and real $`C_c`$, $`R_z`$ for the layout | 74.5 | 26.0 | 65.8 | 83.2 | 71.4 |
 
 *Table 3.2:* The six versions of the op-amp, typical corner. Gain, CMRR and PSRR are in dB, UGB in MHz and PM in degrees. A dash marks a test that was not run
 
-**Temperature.** The first corner runs passed, but only at 27 °C. Carriers slow down in heat, so $g_{m1}$ and the bandwidth fall. A smaller $C_c$ recovers the bandwidth. The resistor $R_z$ then recovers the phase margin, because it moves the zero away from the harmful side \[Sedra, p. 1006\].
+**Temperature.** The first corner runs passed, but only at 27 °C. Carriers slow down in heat, so $`g_{m1}`$ and the bandwidth fall. A smaller $`C_c`$ recovers the bandwidth. The resistor $`R_z`$ then recovers the phase margin, because it moves the zero away from the harmful side \[Sedra, p. 1006\].
 
 **CMRR.** The mirror copies accurately only when its two sides see the same voltage. Nodes A and X must therefore be equal. The widths of M1 to M4 were changed until they were. Part of this improvement comes from two small errors that cancel, so CMRR is weaker at the corners. In an earlier version it fell to about 58 dB. Figure 3.3 shows the first version that passed.
 
@@ -260,7 +260,7 @@ Matching decides the floorplan of an op-amp. M1 and M2 are divided into fingers 
 
 *Figure 3.5:* Layout of the op-amp. Red is the gate layer, blue, purple and orange are metals 1 to 3, and tan is the guard rings
 
-Figure 3.5 shows the result. The capacitor $C_c$ takes up the most area, as is usual in a compensated op-amp. The layout has no DRC errors and LVS reports a unique match.
+Figure 3.5 shows the result. The capacitor $`C_c`$ takes up the most area, as is usual in a compensated op-amp. The layout has no DRC errors and LVS reports a unique match.
 
 Dividing the transistors into fingers had an unexpected cost. A narrow finger does not behave quite like a slice of a wide transistor, so node X moved by 15 mV and CMRR fell by 5 dB. Reducing M6 from 39 to 33 µm brought X back. Finger widths should be chosen before the final sizing.
 
@@ -275,25 +275,25 @@ Table 3.3 compares the final sizes with the first ones. The input pair and the 
 | M5 and M8, tail and bias (nFET) | 2.7 / 1 | 2.7 / 1 (1) |
 | M6, second stage (pFET) | 39 / 0.5 | 33 / 0.5 (6 × 5.5) |
 | M7, second-stage current (nFET) | 19.5 / 1 | 18.9 / 1 (7 × 2.7) |
-| $C_c$ and $R_z$ | 0.7 pF, no resistor | 0.8 pF (20 × 20 µm), 0.69 × 5 µm strip |
-| $I_{ref}$ | 12 µA | 15 µA |
+| $`C_c`$ and $`R_z`$ | 0.7 pF, no resistor | 0.8 pF (20 × 20 µm), 0.69 × 5 µm strip |
+| $`I_{ref}`$ | 12 µA | 15 µA |
 
 *Table 3.3:* Op-amp sizes, width over length in micrometres
 
-Table 3.4 gives the final numbers. The layout is 4 % slower than the schematic. The wires add 39 fF across $C_c$, about 5 % of its value, and the bandwidth is inversely proportional to $C_c$. Figure 3.6 shows that the two frequency responses almost coincide.
+Table 3.4 gives the final numbers. The layout is 4 % slower than the schematic. The wires add 39 fF across $`C_c`$, about 5 % of its value, and the bandwidth is inversely proportional to $`C_c`$. Figure 3.6 shows that the two frequency responses almost coincide.
 
 | Quantity, typical corner, 27 °C | Target | Schematic | Layout |
 |---|---|---|---|
-| DC gain | $\geq 70$ dB | 74.5 dB | 74.6 dB |
-| Unity-gain bandwidth, 2 pF load | $\geq 20$ MHz | 26.0 MHz | 24.9 MHz |
-| Phase margin | $\geq 60^\circ$ | 65.8° | 66.2° |
-| Slew rate, rising / falling | $\geq 10$ V/µs | 15.4 / 17.1 | 14.7 / 16.3 |
-| CMRR / PSRR | $\geq 70$ / 60 dB | 83.2 / 71.4 dB | 81.6 / 72.0 dB |
+| DC gain | $`\geq 70`$ dB | 74.5 dB | 74.6 dB |
+| Unity-gain bandwidth, 2 pF load | $`\geq 20`$ MHz | 26.0 MHz | 24.9 MHz |
+| Phase margin | $`\geq 60^\circ`$ | 65.8° | 66.2° |
+| Slew rate, rising / falling | $`\geq 10`$ V/µs | 15.4 / 17.1 | 14.7 / 16.3 |
+| CMRR / PSRR | $`\geq 70`$ / 60 dB | 83.2 / 71.4 dB | 81.6 / 72.0 dB |
 | Output swing | 0.35 to 1.45 V (revised) | 0.33 to 1.48 V | 0.33 to 1.48 V |
-| Offset, three standard deviations | $\leq 5$ mV | 4.4 mV | not run |
-| **Worst of 15 points:** gain | $\geq 70$ dB | 71.1 dB | 70.6 dB |
-| bandwidth | $\geq 20$ MHz | 21.1 MHz | 20.2 MHz |
-| phase margin | $\geq 60^\circ$ | 65.1° | 65.3° |
+| Offset, three standard deviations | $`\leq 5`$ mV | 4.4 mV | not run |
+| **Worst of 15 points:** gain | $`\geq 70`$ dB | 71.1 dB | 70.6 dB |
+| bandwidth | $`\geq 20`$ MHz | 21.1 MHz | 20.2 MHz |
+| phase margin | $`\geq 60^\circ`$ | 65.1° | 65.3° |
 
 *Table 3.4:* Op-amp results. The 15 points are five process corners at −40, 27 and 125 °C
 
@@ -315,13 +315,13 @@ A voltage-controlled oscillator (VCO) produces a clock whose frequency follows a
 
 ### 4.1 How the ring works
 
-An odd number of inverters in a loop has no stable state, so it oscillates. A change travels around the ring twice in each period. For $N$ stages with a delay $t_P$ each \[Sedra, p. 1274; Razavi, p. 647\],
+An odd number of inverters in a loop has no stable state, so it oscillates. A change travels around the ring twice in each period. For $`N`$ stages with a delay $`t_P`$ each \[Sedra, p. 1274; Razavi, p. 647\],
 
 $$f=\frac{1}{2Nt_P} . \qquad (4.1)$$
 
 Five plain SKY130 inverters run at 3.78 GHz, or 26.5 ps per stage. The target is 200 to 800 MHz, so each stage must be slower and its delay must be adjustable.
 
-Current starving does both. Each inverter gets two extra transistors that limit its current $I$ (Figure 4.1). The stage then needs the time $t_P=C(V_{DD}/2)/I$ to move its output by half the supply. This is the charge balance of the inverter delay \[Sedra, p. 1130\] with a constant current. Equation 4.1 becomes
+Current starving does both. Each inverter gets two extra transistors that limit its current $`I`$ (Figure 4.1). The stage then needs the time $`t_P=C(V_{DD}/2)/I`$ to move its output by half the supply. This is the charge balance of the inverter delay \[Sedra, p. 1130\] with a constant current. Equation 4.1 becomes
 
 $$f=\frac{I}{N C V_{DD}} . \qquad (4.2)$$
 
@@ -329,15 +329,15 @@ $$f=\frac{I}{N C V_{DD}} . \qquad (4.2)$$
 
 *Figure 4.1:* One current-starved stage with its final sizes
 
-The control voltage $v_{ctrl}$ sets the current of M1 in each stage. A bias pair, MB1 and MB2, turns the same current into the gate voltage $v_{bp}$ for the pFET limiters. An output buffer, MB3 and MB4, separates the ring from its load (Figure 4.2). Each bias and buffer transistor has the size of its counterpart in the stage.
+The control voltage $`v_{ctrl}`$ sets the current of M1 in each stage. A bias pair, MB1 and MB2, turns the same current into the gate voltage $`v_{bp}`$ for the pFET limiters. An output buffer, MB3 and MB4, separates the ring from its load (Figure 4.2). Each bias and buffer transistor has the size of its counterpart in the stage.
 
 <img src="docs/images/ring.png" width="85%" alt="Figure 4.2">
 
-*Figure 4.2:* The complete VCO. The ring nodes are named $n_0$ to $n_4$
+*Figure 4.2:* The complete VCO. The ring nodes are named $`n_0`$ to $`n_4`$
 
 ### 4.2 First oscillation
 
-Figures 4.3 and 4.4 show the first working run at $v_{ctrl}=1.0$ V. It used the first sizes, with limiters of 1/0.5 and 3/0.5. The ring ran at 387 MHz and used 127.5 µW, buffer included.
+Figures 4.3 and 4.4 show the first working run at $`v_{ctrl}=1.0`$ V. It used the first sizes, with limiters of 1/0.5 and 3/0.5. The ring ran at 387 MHz and used 127.5 µW, buffer included.
 
 <img src="docs/images/sim_osc.png" width="49%" alt="Figure 4.3">
 <img src="docs/images/sim_start.png" width="49%" alt="Figure 4.3">
@@ -352,27 +352,27 @@ This graph is useful for five reasons.
 
 - **It proves that the ring oscillates** and keeps a steady swing from the first cycle.
 - **It gives the frequency.** The period is 2.58 ns.
-- **It shows the current limit.** The straight parts of $n_0$ are a nearly constant current charging a capacitor, with a slope of $I/C$. The control voltage changes this slope.
-- **It shows the job of the buffer.** The slow edges of $n_0$ become steep edges at $v_{out}$.
-- **It shows coupling.** The peaks of $n_0$ pass 0 and 1.8 V slightly, because the capacitance between gate and drain passes on the edges of neighbouring nodes.
+- **It shows the current limit.** The straight parts of $`n_0`$ are a nearly constant current charging a capacitor, with a slope of $`I/C`$. The control voltage changes this slope.
+- **It shows the job of the buffer.** The slow edges of $`n_0`$ become steep edges at $`v_{out}`$.
+- **It shows coupling.** The peaks of $`n_0`$ pass 0 and 1.8 V slightly, because the capacitance between gate and drain passes on the edges of neighbouring nodes.
 
 ### 4.3 Why one internal node starts at 0.986 V
 
-A simulator needs a starting point. A perfectly balanced ring would never start in simulation, because the run contains no noise \[Razavi, p. 646\]. The test bench therefore holds $n_0$ at 0 V and releases it at time zero.
+A simulator needs a starting point. A perfectly balanced ring would never start in simulation, because the run contains no noise \[Razavi, p. 646\]. The test bench therefore holds $`n_0`$ at 0 V and releases it at time zero.
 
 The list of starting voltages has one odd entry. The node between M4 and M3, called `net1`, is at 1.8 V in four stages. In stage 5 (`x1.x5.net1`) it is at 0.986 V. Both appear in the list on the right of Figure 4.3.
 
-In the four normal stages no current flows. M4 is on, so it pulls `net1` up to the supply. Stage 5 is different because its output is $n_0$. Its input is low, so M3 is on and tries to raise $n_0$, which is held at 0 V. A complete path then exists from the supply through M4 and M3 into the held node.
+In the four normal stages no current flows. M4 is on, so it pulls `net1` up to the supply. Stage 5 is different because its output is $`n_0`$. Its input is low, so M3 is on and tries to raise $`n_0`$, which is held at 0 V. A complete path then exists from the supply through M4 and M3 into the held node.
 
 M4 limits the current in this path to about 27 µA, and M3 must carry the same current. The gate of M3 is near 0 V, so the voltage of `net1` is also the source-to-gate voltage of M3. It settles where M3 carries 27 µA, at 0.986 V. M4 takes up the remaining 0.81 V. That this is close to half the supply is a coincidence.
 
-The supply current confirms the explanation. It is 54.8 µA at the starting point, twice 27.4 µA. One share flows in the bias pair and the other in stage 5. When $n_0$ is released, this current charges it and the ring starts. The path exists only in simulation. In a real chip, noise starts the ring \[Razavi, p. 643\].
+The supply current confirms the explanation. It is 54.8 µA at the starting point, twice 27.4 µA. One share flows in the bias pair and the other in stage 5. When $`n_0`$ is released, this current charges it and the ring starts. The path exists only in simulation. In a real chip, noise starts the ring \[Razavi, p. 643\].
 
 ### 4.4 Testing the frequency formula
 
-The capacitance in Equation 4.2 was not known in advance. The run at 1.0 V gives $C=I/(NV_{DD}f)$, about 8 fF per node. This value is fitted, so the formula must be tested at other voltages. At 0.8 V it predicts 96 MHz, and the simulation gives 102 MHz. At 1.8 V it predicts 1039 MHz against 988 MHz. The error is about 6 % over a tenfold range of frequency.
+The capacitance in Equation 4.2 was not known in advance. The run at 1.0 V gives $`C=I/(NV_{DD}f)`$, about 8 fF per node. This value is fitted, so the formula must be tested at other voltages. At 0.8 V it predicts 96 MHz, and the simulation gives 102 MHz. At 1.8 V it predicts 1039 MHz against 988 MHz. The error is about 6 % over a tenfold range of frequency.
 
-The power can be estimated in the same way. A node that is charged and discharged $f$ times per second uses $fCV_{DD}^2$ \[Sedra, p. 1151\]. Five nodes need 50 µW at 387 MHz. The bias pair adds 49 µW. The buffer drives 10 fF plus about 5 fF of its own, which adds 19 µW. The total of about 119 µW is 7 % below the simulated 127.5 µW. The estimate leaves out the current that flows straight through an inverter while it switches.
+The power can be estimated in the same way. A node that is charged and discharged $`f`$ times per second uses $`fCV_{DD}^2`$ \[Sedra, p. 1151\]. Five nodes need 50 µW at 387 MHz. The bias pair adds 49 µW. The buffer drives 10 fF plus about 5 fF of its own, which adds 19 µW. The total of about 119 µW is 7 % below the simulated 127.5 µW. The estimate leaves out the current that flows straight through an inverter while it switches.
 
 ### 4.5 Tuning range and corners
 
@@ -386,9 +386,9 @@ The first sizes missed the target at one point. With slow transistors at 125 �
 
 *Figure 4.6:* Tuning curves of the schematic at 15 corner and temperature points. The names ss, tt and ff mean slow, typical and fast transistors
 
-Every curve in Figure 4.6 has the same shape. The frequency rises steeply in the middle and flattens above about 1.2 V. There $v_{bp}$ is low, MB1 has little voltage left between drain and source, and its current grows slowly.
+Every curve in Figure 4.6 has the same shape. The frequency rises steeply in the middle and flattens above about 1.2 V. There $`v_{bp}`$ is low, MB1 has little voltage left between drain and source, and its current grows slowly.
 
-The slope of the curve is the VCO gain $K_{VCO}$. Between 0.9 and 1.1 V it is 2233 MHz/V, 45 % more than with the first sizes. The wider range has this price, because each millivolt of noise on $v_{ctrl}$ now moves the frequency by 2.2 MHz.
+The slope of the curve is the VCO gain $`K_{VCO}`$. Between 0.9 and 1.1 V it is 2233 MHz/V, 45 % more than with the first sizes. The wider range has this price, because each millivolt of noise on $`v_{ctrl}`$ now moves the frequency by 2.2 MHz.
 
 ### 4.6 Jitter
 
@@ -404,7 +404,7 @@ Jitter is the random variation of the period. The transient simulation contains 
 | Limiters and bias | 1.59 ps | 13.1 ps | −112 dBc/Hz |
 | All transistors (upper limit) | 3.11 ps | 36.0 ps | −106 dBc/Hz |
 
-*Table 4.1:* Jitter of the schematic at $v_{ctrl}=1.0$ V, period 1628 ps. RMS is the root mean square, the typical size of the error. The unit dBc/Hz gives the noise in 1 Hz relative to the tone
+*Table 4.1:* Jitter of the schematic at $`v_{ctrl}=1.0`$ V, period 1628 ps. RMS is the root mean square, the typical size of the error. The unit dBc/Hz gives the noise in 1 Hz relative to the tone
 
 The first row shows that the simulator’s own error is about 300 times smaller than the jitter. The third row is an upper limit, because its sources in M2 and M3 are always on. The real transistors conduct for only part of each period. The white-noise jitter therefore lies between 1.6 and 3.1 ps, or 0.10 to 0.19 % of the period.
 
@@ -412,9 +412,9 @@ The first row shows that the simulator’s own error is about 300 times smaller 
 
 *Figure 4.8:* Distribution of the periods, growth of the timing error and output spectrum
 
-A free ring cannot correct its timing, so each edge inherits the errors of all earlier ones. The errors are random and partly cancel, and the total after $m$ periods grows as $\sqrt m$ \[Hajimiri, p. 793; McNeill\]. The middle graph of Figure 4.8 follows this law. The points near 100 periods rest on only about 24 independent groups and carry an uncertainty of 15 to 20 %.
+A free ring cannot correct its timing, so each edge inherits the errors of all earlier ones. The errors are random and partly cancel, and the total after $`m`$ periods grows as $`\sqrt m`$ \[Hajimiri, p. 793; McNeill\]. The middle graph of Figure 4.8 follows this law. The points near 100 periods rest on only about 24 independent groups and carry an uncertainty of 15 to 20 %.
 
-The right graph shows the output power near the tone, estimated with Welch’s method. This method cuts a long signal into pieces and averages their spectra \[Welch\]. The value of −112 dBc/Hz agrees with the one calculated from the jitter. Slow (flicker) noise, supply noise and noise on $v_{ctrl}$ are not included.
+The right graph shows the output power near the tone, estimated with Welch’s method. This method cuts a long signal into pieces and averages their spectra \[Welch\]. The value of −112 dBc/Hz agrees with the one calculated from the jitter. Slow (flicker) noise, supply noise and noise on $`v_{ctrl}`$ are not included.
 
 ### 4.7 Layout and post-layout result
 
@@ -430,9 +430,9 @@ The final layout has no DRC errors and matches the schematic. It is 20 to 23 %
 
 | Quantity | Schematic | Layout |
 |---|---|---|
-| Frequency at $v_{ctrl}=0.8$ / 1.0 / 1.8 V | 174 / 614 / 1354 MHz | 138 / 480 / 1044 MHz |
-| Power at $v_{ctrl}=0.8$ / 1.0 / 1.8 V | 60 / 197 / 464 µW | 61 / 196 / 458 µW |
-| $K_{VCO}$, 0.9 to 1.1 V | 2233 MHz/V | 1708 MHz/V |
+| Frequency at $`v_{ctrl}=0.8`$ / 1.0 / 1.8 V | 174 / 614 / 1354 MHz | 138 / 480 / 1044 MHz |
+| Power at $`v_{ctrl}=0.8`$ / 1.0 / 1.8 V | 60 / 197 / 464 µW | 61 / 196 / 458 µW |
+| $`K_{VCO}`$, 0.9 to 1.1 V | 2233 MHz/V | 1708 MHz/V |
 | Spread at 1.0 V over 15 points | 477 to 753 MHz | 385 to 584 MHz |
 | Lowest maximum over 15 points | 1078 MHz | 840 MHz |
 | RMS period jitter at 1.0 V, limiters and bias | 1.59 ps | not run |
@@ -462,14 +462,14 @@ Table 5.1 collects the comparisons with the analysis of Sedra and Smith. The fo
 
 | Quantity | Hand | Simulated | Reason for the difference |
 |---|---|---|---|
-| Inverter $V_M$ | 0.853 V | 0.893 V | Parameters fitted on a 5 µm device, used for 1 and 3 µm |
-| Inverter $t_{PHL}$ | 22.4 ps | 33.1 ps | Square law gives 1.5 times the real current |
+| Inverter $`V_M`$ | 0.853 V | 0.893 V | Parameters fitted on a 5 µm device, used for 1 and 3 µm |
+| Inverter $`t_{PHL}`$ | 22.4 ps | 33.1 ps | Square law gives 1.5 times the real current |
 | Op-amp gain | 78 dB | 75.2 dB | Chart values read at a different drain voltage |
 | Op-amp bandwidth | 20 MHz | 18.0 MHz | Second pole and parasitic capacitance |
 | VCO frequency at 1.8 V | 1039 MHz | 988 MHz | Limiters leave saturation near the supplies |
 | VCO power at 1.0 V | 119 µW | 127.5 µW | Current during switching left out |
 
-*Table 5.1:* Hand analysis and simulation. The reasons for $V_M$, the op-amp gain and the VCO frequency are likely causes that were not tested separately
+*Table 5.1:* Hand analysis and simulation. The reasons for $`V_M`$, the op-amp gain and the VCO frequency are likely causes that were not tested separately
 
 Two textbook assumptions did not carry over. The threshold is not constant, because the pFET threshold falls by 0.34 V between the longest and the shortest device. The rule that removes systematic offset by width ratios \[Sedra, p. 998\] assumes that all transistors behave alike. In this op-amp M4 and M6 have different lengths, so their thresholds differ and the width of M6 was set by simulation.
 
@@ -480,7 +480,7 @@ Table 5.2 lists the mistakes that changed a result or cost the most time.
 | Mistake | Effect and correction |
 |---|---|
 | Op-amp designed for 20 MHz with no margin | Bandwidth of 18.0 MHz; reference current raised |
-| Corners run only at 27 °C | Failure at 125 °C found late; $C_c$ reduced and $R_z$ added |
+| Corners run only at 27 °C | Failure at 125 °C found late; $`C_c`$ reduced and $`R_z`$ added |
 | Matching left out of the hand design | Offset of 9.0 mV; input pair and mirror made larger |
 | Wrong condition used for the output swing | Target seemed almost met; measured again at half gain, then the target was revised |
 | Voltage source missing in the CMRR test | CMRR read exactly 0 dB; source added |
@@ -503,7 +503,7 @@ A second version would change four things.
 
 - **Op-amp margins.** The worst-case bandwidth passes by 1 %. A design target of 25 MHz at the worst corner would allow for the layout.
 - **Bias.** A real bias circuit would replace the ideal reference current and show its variation.
-- **VCO gain.** A fixed current plus a smaller controlled one would lower $K_{VCO}$. Switched steps could then cover the full range.
+- **VCO gain.** A fixed current plus a smaller controlled one would lower $`K_{VCO}`$. Switched steps could then cover the full range.
 - **Wire estimate.** About 2 fF per ring node would be included from the first sizing.
 
 ## Conclusion
