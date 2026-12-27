@@ -1,120 +1,184 @@
 # gm/ID characterisation of SKY130 transistors (Days 3-4)
 
-## Setup
+An amplifier design starts with one question for every transistor: how wide and how long should it be? The textbook square law gives a rough answer for a real process. The gm/ID method replaces it with charts drawn from simulation. This page contains those charts for the SKY130 nFET and pFET, explains how to read them, and compares both devices with the square law.
 
-- Test bench: [schematic/gmid_sweep.sch](schematic/gmid_sweep.sch). SKY130 `nfet_01v8` and `pfet_01v8`, W = 5 um, L = 0.15, 0.5, 1 and 2 um.
-- |V_DS| = 0.9 V, V_SB = 0, typical corner, 27 C. |V_GS| swept from 0 to 1.8 V in 5 mV steps.
-- Saved at each point: I_D, g_m, g_ds, C_gg and V_th. Raw data in [data/](data/) (columns: v_gs, id, gm, gds, cgg, vth).
-- Charts drawn by [gmid_charts.py](gmid_charts.py) from that data.
-- Reading: Jespers and Murmann, *Systematic Design of Analog CMOS Circuits*, Chapter 1 (pp. 1-17).
+## Main results
 
-## Design charts
+- **Length sets the balance between gain and speed.** At g_m/I_D = 15 S/A, stretching the nFET from 0.15 to 2 um raises its gain from 22 to 202. Its transit frequency falls from 28 GHz to 0.21 GHz.
+- **The nFET carries more current.** At L = 1 um it carries 3.3 to 3.8 times the current of a pFET of the same width.
+- **The long pFET gives more gain.** At L = 1 um and 10 S/A, its intrinsic gain is 365, against 158 for the nFET.
+- **The square law works only for long devices well above threshold.** At L = 0.15 um, k' is 35 to 43 % below its long-channel value.
 
-For each device, three charts against g_m/I_D, one curve per channel length:
+## How the transistors were measured
 
-- I_D/W, the current density (how wide the transistor must be for a given current);
-- g_m/g_ds, the intrinsic gain;
-- f_T = g_m / (2 pi C_gg), the transit frequency (a measure of speed).
+The test bench is [schematic/gmid_sweep.sch](schematic/gmid_sweep.sch). It holds one `nfet_01v8` and one `pfet_01v8`, both 5 um wide.
+
+| Setting | Value |
+|---|---|
+| Channel length L | 0.15, 0.5, 1 and 2 um |
+| Drain-source voltage, abs(V_DS) | 0.9 V |
+| Source-body voltage, V_SB | 0 V |
+| Gate-source voltage, abs(V_GS) | 0 to 1.8 V in 5 mV steps |
+| Corner and temperature | typical, 27 C |
+
+Each sweep saves I_D, g_m, g_ds, C_gg and V_th to a file in [data/](data/). The script [gmid_charts.py](gmid_charts.py) draws the charts from these files. The method and the page references come from Jespers and Murmann, *Systematic Design of Analog CMOS Circuits* (J&M below).
+
+## The design charts
+
+The horizontal axis of every chart is g_m/I_D, the transconductance obtained per unit of current. A low value (about 5 S/A) means strong inversion, with a large overdrive. A high value (above about 20 S/A) means weak inversion, below threshold. Moderate inversion lies between the two.
+
+Each chart answers one design question:
+
+- I_D/W, the current density, gives the width needed for a chosen current.
+- g_m/g_ds, the intrinsic gain, is the highest gain one transistor can give.
+- f_T = g_m / (2 pi C_gg), the transit frequency, measures speed.
 
 ![nFET charts](charts/nfet_gmid_charts.png)
 ![pFET charts](charts/pfet_gmid_charts.png)
 
-At g_m/I_D = 15 S/A, the nFET intrinsic gain rises from about 22 at L = 0.15 um to about 200 at L = 2 um, while f_T falls from about 27 GHz to about 0.2 GHz. A longer transistor gives more gain but is much slower: this is the main trade-off the op-amp sizing (Days 5-9) has to make.
-
-Caution: the pFET curves have a kink between about 15 and 18 S/A (see nFET against pFET, point 5), and the L = 0.15 um curve doubles back near threshold. The cause has not been checked (it is probably a quirk of the model), so values read from that region should be treated with care.
+The curves stop at 1e-4 uA/um and at 2 S/A because the script drops the points beyond those limits.
 
 ## Reading the nFET charts
 
-Curves: L = 0.15 um (blue), 0.5 um (orange), 1 um (green), 2 um (red). Values are read at |V_DS| = 0.9 V.
+### Current density sets the width
 
-### Current density I_D/W
+A designer picks g_m/I_D and L, reads I_D/W from the chart, and divides the current by it. For example, a 10 uA transistor at 15 S/A with L = 1 um has a density of 1.5 uA/um. Its width is therefore about 6.5 um.
 
-- **Strong inversion (g_m/I_D about 2 to 10 S/A).** A large overdrive gives 10 to 200 uA/um. Halving g_m/I_D raises the density about 3 to 4 times; the square law predicts 4, and velocity saturation pulls the short device lower.
-- **Shorter L carries more current.** At g_m/I_D = 5 S/A, L = 0.15 um carries about 86 uA/um and L = 2 um about 8.6: a factor of 10, less than the factor of 13 in L, because k' falls at short L.
-- **Moderate inversion (about 15 to 22 S/A).** The curves bend down faster as the device moves from square-law to exponential behaviour.
-- **Weak inversion (the near-vertical walls).** Below threshold the current is exponential in V_GS, so g_m/I_D reaches a ceiling while the current falls by decades. The ceiling is 27.0 to 27.4 S/A for L of 0.5 um or more, and only 24.4 S/A at L = 0.15 um.
-- **Why the short device has a lower ceiling.** Below threshold, current flows over an energy barrier at the source, and the gate's job is to lower that barrier. Ideally the gate would control it completely, giving about 38.7 S/A at room temperature. In a long device the body takes part of the control (the gate keeps about 70 %, giving about 27 S/A). In a short device the source and drain take a further share (about 63 %, giving about 24.4 S/A). The same sharing causes the short-channel V_t roll-off and DIBL described below. The nFET's halo implants raise its V_t at short L, but they do not give the gate back its share of control: threshold and turn-on sharpness are separate properties.
-- **Not physics:** the curves stop at 1e-4 uA/um and at g_m/I_D = 2 S/A because the script drops points beyond those limits. The crossing of the curves near 23 S/A follows from the different ceilings and should not be used for design.
-- **Use:** choose g_m/I_D and L, read I_D/W, then W = I_D / (I_D/W). For example, 10 uA at 15 S/A with L = 1 um: about 1.5 uA/um, so W is about 7 um.
+In strong inversion, halving g_m/I_D from 10 to 5 S/A raises the density 3.0 to 3.8 times. The square law predicts 4 times. The shortest device is furthest from that value, as expected from velocity saturation.
 
-### Intrinsic gain g_m/g_ds
+A shorter channel carries more current. At 5 S/A the density is 86 uA/um at L = 0.15 um and 8.6 uA/um at L = 2 um. The lengths differ by a factor of 13, but the currents differ by only 10, because k' is lower in the short device.
 
-g_m/g_ds is Sedra's intrinsic gain A_0 = g_m r_o: the highest gain one transistor can give as a common-source amplifier with an ideal current-source load.
+At the right of the chart the curves drop almost vertically. The current there depends exponentially on V_GS, so g_m/I_D reaches a ceiling while the current falls by decades. The ceiling is about 27 S/A for L of 0.5 um or more, and 24.4 S/A at L = 0.15 um.
 
-- **Longer L gives much more gain.** At 15 S/A, about 22 at L = 0.15 um against about 200 at L = 2 um. The Early voltage grows with L (channel-length modulation matters less), and in short devices DIBL makes I_D rise with V_DS, which raises g_ds.
-- **Left side.** Sedra's A_0 = 2V_A/V_OV predicts that gain rises as V_OV falls (g_m/I_D rises), which the curves show. Below about 4 S/A, V_Dsat (about 2/(g_m/I_D), J&M p. 15) exceeds the 0.9 V applied, so the device is in triode and the gain collapses: those points are not a working amplifier.
-- **Peak near 15 S/A for long devices.** The square law says gain should keep rising as V_OV shrinks. Instead, g_m/I_D approaches its weak-inversion ceiling while g_ds/I_D stops falling, so the gain flattens and turns down. The square law misses this because it does not describe weak inversion.
-- **Dip near 23 to 24 S/A.** Probably where the model joins its output-conductance equations between regions; not verified, so not used for design.
-- **L = 0.15 um is almost flat at 10 to 25.** Its g_ds is dominated by DIBL, which grows in proportion to the current, so the ratio barely changes.
-- **Use:** one op-amp stage gives roughly half the intrinsic gain when the transistor and its load have similar r_o. Two stages with about 60 dB in total need about 30 per stage, so roughly 60 or more intrinsic: L of 0.5 to 1 um at 10 to 15 S/A.
+The ceiling shows how well the gate controls the channel. A gate with full control would give 38.7 S/A at 27 C. In a long device the body shares the control, and the gate keeps about 70 %. In the shortest device the source and drain also take a share, which leaves the gate about 63 %.
 
-### Transit frequency f_T
+### Intrinsic gain rises with length
 
-f_T = g_m / (2 pi C_gg) is the frequency at which the transistor's current gain falls to 1 (J&M Section 2.3.8, p. 55).
+The intrinsic gain is Sedra's A_0 = g_m r_o. It is the gain of a common-source stage with an ideal current-source load.
 
-- **Shorter L is much faster.** At 15 S/A, about 27 GHz at L = 0.15 um against 0.21 GHz at L = 2 um, roughly 1/L^2: carriers have a shorter distance to cross, and the gate capacitance is smaller.
-- **f_T follows the I_D/W chart.** f_T equals g_m/I_D times I_D/W divided by C_gg/W. C_gg/W hardly changes with bias, and g_m/I_D changes by only about 10 times, while I_D/W changes by decades. Less current through the same capacitance means slower charging.
-- **L = 0.15 um flattens at about 90 GHz** on the left: the carriers are velocity-saturated, so more overdrive adds current but not speed.
-- **Weak inversion:** the current falls by decades while the capacitance stays, so f_T falls by decades too.
-- **Caveat:** this is intrinsic f_T. It excludes wiring capacitance (layout added about 12 % delay to the Day 2 inverter) and drain junction capacitance. A circuit works well only up to about a tenth of f_T or lower.
+At 15 S/A the gain is 22 at L = 0.15 um and 202 at L = 2 um. In a long channel the drain voltage has little effect on the current, so r_o is high. In a short channel the drain also lowers the source barrier. This effect is called drain-induced barrier lowering (DIBL), and it reduces r_o.
 
-### The trade-off
+Each long-channel curve rises, peaks and then falls. The square law, A_0 = 2V_A/V_OV, explains only the rise. It predicts that gain keeps growing as the overdrive shrinks. In the simulation g_m/I_D approaches its ceiling, so the gain stops growing. The peak is near 15 S/A for L = 1 and 2 um, and near 18 S/A for L = 0.5 um.
 
-Gain wants long L and g_m/I_D of about 10 to 15 S/A; speed wants short L and low g_m/I_D; low power (most g_m per uA) wants high g_m/I_D. Sizing means choosing the compromise. For example, L = 1 um at 15 S/A gives a gain of about 175 and an f_T of about 0.7 GHz, comfortable for an op-amp with a gain-bandwidth of 10 to 50 MHz.
+The gain is lowest at the left end of the chart. Near 2 S/A the saturation voltage, about 2/(g_m/I_D) (J&M p. 15), reaches the 0.9 V applied to the drain. The transistor then leaves saturation and is no longer a useful amplifier.
+
+At L = 0.15 um the gain stays between 20 and 24 from 10 S/A upwards. J&M (p. 55) show the same flat curve for a 60 nm transistor and attribute it to DIBL.
+
+The small dip near 23 S/A has not been explained. It may come from the way the model joins its equations between regions, so that part of the chart was not used for design.
+
+### Transit frequency falls with length
+
+At 15 S/A, f_T is 28 GHz at L = 0.15 um and 0.21 GHz at L = 2 um. A shorter channel has less gate capacitance and gives more current. Both effects raise the speed, so f_T changes almost as fast as 1/L^2.
+
+Along one curve, f_T follows the current density. The density falls by several decades from left to right, while C_gg per um falls only 2 to 2.5 times. Less current into a similar capacitance means a slower transistor.
+
+At L = 0.15 um the curve flattens near 90 GHz. The carriers are close to their maximum velocity there, so extra overdrive adds little speed.
+
+These values exclude wiring and drain junction capacitance. Wiring alone made the Day 2 inverter 12 % slower. A common rule is to keep the circuit's working frequency below about a tenth of f_T.
+
+### Choosing a compromise
+
+The three charts pull in different directions. Gain needs a long channel, speed needs a short channel and a low g_m/I_D, and low power needs a high g_m/I_D.
+
+The op-amp input pair shows one compromise. With L = 1 um at 15 S/A, the nFET gives a gain of 175 and an f_T of 0.70 GHz. The op-amp needs a bandwidth of only 20 MHz, so this speed is sufficient.
+
+The gain target sets the length. The op-amp needs 70 dB, or about 3200, from two stages. Each stage must then give about 56. A load with a similar r_o halves the gain of a stage. Each transistor therefore needs an intrinsic gain of about 110. The nFET reaches this at L of 0.5 to 1 um and 10 to 15 S/A.
 
 ## nFET against pFET
 
-Compared at g_m/I_D = 5 and 10 S/A. The range 15 to 20 S/A is left out because of the pFET kink (point 5).
+The two devices are compared at 5 and 10 S/A. Higher values are avoided because the pFET curves have a kink there, described below.
 
-1. **Current density: the nFET carries about 3.3 to 4.5 times more per um.** At L = 1 um and 5 S/A, 16.8 against 5.1 uA/um. This is the mobility ratio (k'n/k'p about 3.5). For the same current and g_m/I_D, a pFET must be about 3.5 times wider.
-2. **f_T: the nFET is about 3.3 times faster.** At L = 1 um and 5 S/A, 2.3 against 0.73 GHz. C_gg per um is almost the same (5.8 against 5.6 fF/um: same oxide, same gate area), so the speed gap is the current gap.
-3. **Intrinsic gain: the pFET wins at long L and loses at short L.**
+### The nFET carries more current and is faster
 
-   | L | nFET g_m/g_ds | pFET g_m/g_ds |
-   |---|---|---|
-   | 2 um | 183 | 514 |
-   | 1 um | 158 | 362 |
-   | 0.5 um | 108 | 108 |
-   | 0.15 um | 19.5 | 8.7 |
+At L = 1 um and 5 S/A, the nFET carries 16.8 uA/um and the pFET 5.1 uA/um. The ratio is 3.3, close to the ratio of their k' values. For the same current, the pFET must be 3.3 to 3.8 times wider at this length.
 
-   (at 10 S/A). The minimum-length pFET is strongly short-channel limited; its abs(V_t) also rolls off the most (1.04 to 0.70 V). Why the long pFET has such a high r_o depends on doping details that are not public: it is recorded here as a measured property of the process.
-4. **Weak inversion: the pFET turns off more sharply and leaks far less.** Its ceiling is 30 to 32 S/A against about 27 for the nFET. At V_GS = 0 and L = 1 um, it leaks about 4e-13 uA/um against 6e-8 for the nFET, about 100,000 times less, consistent with its threshold being about 0.4 V higher.
-5. **The pFET kink.** Between abs(V_GS) of about 0.85 and 1.0 V, the pFET's g_m/I_D stops falling and stays near 17 S/A, as if a second, weaker device were turning on. The cause has not been verified. In this range its current density and f_T are 10 to 100 times below the nFET's, so pFETs should not be biased at 15 to 20 S/A.
-6. **Headroom.** With abs(V_tp) about 1.0 V on a 1.8 V supply, a pFET needs V_SG of about 1.0 V plus its overdrive, against about 0.6 V for the nFET. This limits how many transistors can be stacked.
+The gate capacitance per um is nearly the same, 5.8 fF for the nFET and 5.6 fF for the pFET. The current difference therefore becomes a speed difference. At the same point f_T is 2.3 GHz for the nFET and 0.73 GHz for the pFET.
 
-**For the op-amp:** use nFETs where speed per uA matters (the input pair), long pFETs as current-mirror loads (high r_o), and budget headroom around the 1 V pFET threshold from the start.
+The gap is wider at L = 0.15 um and 10 S/A, where the nFET carries 5.5 times the current.
 
-## Comparison with the Sedra and Smith square-law model
+### The pFET gives more gain at long L only
 
-To compare with Sedra and Smith, the square law was fitted to the simulated data: sqrt(I_D) against V_GS is a straight line if the square law holds, and its slope and intercept give k' and V_t. The fit used overdrives from 0.2 to 0.5 V.
+Intrinsic gain at 10 S/A:
+
+| L | nFET | pFET |
+|---|---|---|
+| 2 um | 183 | 510 |
+| 1 um | 158 | 365 |
+| 0.5 um | 108 | 108 |
+| 0.15 um | 19.5 | 8.7 |
+
+The pFET has more than twice the gain at 1 and 2 um, the same gain at 0.5 um, and less than half at 0.15 um. The high gain at long L is a measured property of the SKY130 models. Its cause was not investigated.
+
+### Leakage depends strongly on length
+
+At abs(V_GS) = 0 and L = 1 um, the pFET leaks about 4e-13 uA/um and the nFET about 6e-8 uA/um. The pFET leaks over 100,000 times less, mainly because its threshold is 0.43 V higher.
+
+The order reverses at L = 0.15 um. The pFET threshold drops by about 0.34 V, and its leakage rises to 8e-6 uA/um. That is about 20 times the nFET value of 4e-7 uA/um.
+
+### The pFET has a kink near threshold
+
+For L of 0.5 um or more, g_m/I_D stays between 16 and 18 S/A while abs(V_GS) moves from 0.85 to 1.0 V. The current changes by more than a decade in that range. At L = 0.15 um the curve bends back between 14 and 15 S/A.
+
+The cause has not been verified and may be a feature of the model. The pFET is also a poor choice in this region. At 15 S/A the nFET carries about 6 times its current, and at 20 S/A more than 100 times. The hand design of the op-amp therefore sized its pFETs at 10 S/A.
+
+### The pFET needs more voltage
+
+The long pFET has a threshold of about 1.0 V on a 1.8 V supply. Its V_SG is this threshold plus the overdrive. The nFET threshold is only about 0.6 V. The pFET threshold therefore limits how many transistors fit between the supply and ground.
+
+### What this means for the op-amp
+
+The input pair uses nFETs because they give more speed for the same current. The current-mirror load uses long pFETs because their r_o is high. The voltage budget must include the 1 V pFET threshold from the start.
+
+## Comparison with the Sedra and Smith square law
+
+The square law says that sqrt(I_D) is a straight line against V_GS. The slope of that line gives k', and the point where it meets the axis gives V_t. A line was fitted to each sweep between 0.2 and 0.5 V of overdrive. The table also lists the threshold reported by the model.
 
 | Parameter | L = 2 um | L = 1 um | L = 0.5 um | L = 0.15 um |
 |---|---|---|---|---|
 | k'n (uA/V^2) | 219 | 208 | 193 | 125 |
 | k'p (uA/V^2) | 62 | 62 | 58 | 40 |
 | V_tn, fit (V) | 0.53 | 0.56 | 0.58 | 0.56 |
-| V_tn, model vth (V) | 0.55 | 0.59 | 0.63 | 0.71 |
+| V_tn, model (V) | 0.55 | 0.59 | 0.63 | 0.71 |
 | abs(V_tp), fit (V) | 1.00 | 0.98 | 0.94 | 0.65 |
-| abs(V_tp), model vth (V) | 1.04 | 1.02 | 0.98 | 0.70 |
+| abs(V_tp), model (V) | 1.04 | 1.02 | 0.98 | 0.70 |
 | Peak g_m/I_D, nFET (S/A) | 26.8 | 27.4 | 27.0 | 24.4 |
 | Peak g_m/I_D, pFET (S/A) | 31.7 | 30.1 | 30.5 | 25.1 |
 
-The square law predicts g_m/I_D = 2/V_OV. The simulation follows that curve above about 0.3 V of overdrive, but near threshold, where the square law says g_m/I_D should grow without limit, the real device levels off at about 25 S/A (weak inversion).
-
 ![Square-law check](charts/square_law_check.png)
 
-## What the comparison shows
+### Where the square law holds
 
-1. **Mobility ratio.** k'n / k'p = 3.5 for long channels. On Day 1, the inverter's rise and fall times implied a ratio of about 3.3. Two independent measurements agree.
-2. **k' falls at minimum length.** k'n drops from 219 to 125 uA/V^2 (-43 %) at L = 0.15 um, because of mobility degradation and velocity saturation. The square law with long-channel parameters would overestimate the current of a minimum-length device; Jespers and Murmann (p. 1) quote 20-60 % errors in strong inversion.
-3. **V_t is not constant, as Sedra assumes, and it moves in opposite directions for the two devices.**
-   - pFET: abs(V_t) falls from 1.04 V to 0.70 V at short L. This is the short-channel effect: the source and drain depletion regions take over part of the channel charge, and the 0.9 V drain bias lowers the barrier further (DIBL).
-   - nFET: V_t rises from 0.55 V to 0.71 V at short L. This is the reverse short-channel effect: halo (pocket) implants near the source and drain raise the average channel doping when the channel is short.
-   - Which effect wins depends on the foundry's implant recipe for each device, which is not public.
-4. **The high threshold is a leakage choice.** Below threshold, the current falls about tenfold for every 80-100 mV. With V_tp near 1 V, the off-state leakage stays tiny; the nFET leaks about 2 pA at V_GS = 0 (L = 0.15 um). SKY130 also offers low-V_t variants (`_lvt`) when headroom matters more than leakage.
-5. **Peak g_m/I_D.** About 24-27 S/A for the nFET and 25-32 S/A for the pFET, close to the upper limit of about 30 S/A quoted by Jespers and Murmann (p. 10). The short devices have the lowest ceilings, because the source and drain share control of the channel with the gate. The pFET peaks occur at currents below the cut-off used for the charts, so the chart curves stop before reaching them.
+The square law predicts g_m/I_D = 2/V_OV, the dashed line in the figure. For L of 0.5 um or more, the simulation is within about 13 % of that line from 0.3 to 0.5 V of overdrive. The 0.15 um nFET is 25 to 30 % below it.
 
-## Reproducing
+Near threshold the prediction fails for every length. The square law lets g_m/I_D grow without limit, but the simulated values level off. The peaks are 24 to 27 S/A for the nFET and 25 to 32 S/A for the pFET. J&M (p. 10) give about 30 S/A as the usual upper limit. The pFET peaks lie outside the design charts, because they occur at currents below the cut-off.
 
-1. Open `schematic/gmid_sweep.sch` in xschem from `/foss/designs/gmid/`, click **Netlist**, then **Simulate**. The control block writes the eight data files to `/foss/designs/gmid/data/`.
-2. Draw the charts: `cd /foss/designs/gmid && python3 gmid_charts.py`. The PNGs and `sedra_parameters.txt` appear in `charts/`.
+### The current factor k' falls at short length
+
+From 2 um to 0.15 um, k'n falls by 43 % and k'p by 35 %. Mobility degradation and velocity saturation are the likely causes. A design that used the long-channel k' at minimum length would expect too much current. J&M (p. 1) quote errors of 20 to 60 % in transconductance for square-law models in strong inversion.
+
+### The mobility ratio agrees with the inverter
+
+The ratio k'n/k'p is 3.5 at L = 2 um and 3.1 at L = 0.15 um. The Day 1 inverter, also at 0.15 um, gave about 3.3 from its rise and fall times. The two estimates agree within about 10 %. Both use the same SKY130 models, so this checks the method and not the silicon.
+
+### The threshold changes with length
+
+Sedra's basic model treats V_t as a constant. In SKY130 it moves with length, and the two devices move in opposite directions.
+
+The pFET threshold falls by about 0.34 V from 2 um to 0.15 um, and the fit and the model agree on this. The usual explanation is the short-channel effect. The source and drain take over part of the gate's work, and the drain voltage lowers the barrier further.
+
+The nFET threshold rises, but the size of the rise depends on the definition. The model reports 0.16 V and the fit only about 0.02 V. A third definition, the V_GS at which I_D = 0.1 uA x W/L, gives 0.08 V. A rise at short length is called the reverse short-channel effect. It usually comes from extra doping near the source and drain.
+
+### A high threshold keeps leakage low
+
+Below threshold the nFET current falls tenfold for every 84 to 95 mV of V_GS. A higher threshold therefore cuts the leakage sharply. The 5 um wide nFET with L = 0.15 um leaks about 2 pA at V_GS = 0. SKY130 also offers low-threshold devices (`_lvt`) for circuits that need voltage headroom more than low leakage.
+
+## Limits of this data
+
+- All sweeps use one drain voltage, one corner and one temperature.
+- V_SB is zero. The op-amp input pair has its source above ground, and its V_GS came out about 0.07 V higher than these charts predict.
+- The dip in the nFET gain and the pFET kink are unexplained.
+
+## Reproducing the charts
+
+1. Open `schematic/gmid_sweep.sch` in xschem from `/foss/designs/gmid/`. Click **Netlist**, then **Simulate**. The eight data files appear in `/foss/designs/gmid/data/`.
+2. Run `cd /foss/designs/gmid && python3 gmid_charts.py`. The charts and `sedra_parameters.txt` appear in `charts/`.
