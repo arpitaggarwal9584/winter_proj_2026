@@ -85,7 +85,7 @@ Sweeps of SKY130 nFET and pFET (W = 5 um, L = 0.15 to 2 um, |V_DS| = 0.9 V) give
 | k'n / k'p (uA/V^2) | 219 / 62 | 125 / 40 |
 | V_tn / abs(V_tp), model (V) | 0.55 / 1.04 | 0.71 / 0.70 |
 
-The long-channel ratio k'n/k'p = 3.5 agrees with the 3.3 inferred from the Day 1 inverter. At minimum length, k' falls by about 40 % and V_t shifts (up for the nFET, down for the pFET), so the textbook model with one fixed k' and V_t does not hold across lengths.
+The ratio k'n/k'p is 3.5 at L = 2 um and 3.1 at L = 0.15 um. The Day 1 inverter, also at 0.15 um, gave about 3.3. At minimum length, k' falls by about 40 % and V_t shifts (up for the nFET, down for the pFET), so the textbook model with one fixed k' and V_t does not hold across lengths.
 
 Full analysis in [gmid/results.md](gmid/results.md).
 
