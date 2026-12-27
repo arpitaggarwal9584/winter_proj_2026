@@ -39,8 +39,7 @@ Plots: `results/01` to `05` for W_p = 2 um, `results/06` to `10` for W_p = 3 um.
 3. **The fall got slightly slower.** The wider pFET adds drain capacitance at the output, which the nFET must also discharge.
 4. **The peak short-circuit current rose.** A stronger pFET conducts more while both devices are on near V_M.
 5. **The cost this test does not show:** the pFET is 50 % larger, and the inverter's input is harder to drive for the stage before it. The ideal input source hides this.
-6. **Quiescent current is effectively zero (about 2 pA)**, as Sedra's static analysis predicts: in either steady state one transistor is off.
-7. **The brief spikes beyond the rails at each input edge** come from gate-to-drain capacitance coupling the fast input edge to the output before the transistors respond.
+6. **The brief spikes beyond the rails at each input edge** come from gate-to-drain capacitance coupling the fast input edge to the output before the transistors respond.
 
 ## Layout, DRC, LVS and post-layout simulation (W_p = 3 um)
 
