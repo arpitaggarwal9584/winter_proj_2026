@@ -23,8 +23,8 @@ Each result is compared with the hand analysis from Sedra and Smith, *Microelect
 | 3-4 | gm/ID characterisation of SKY130 transistors | Done: sweeps, design charts, square-law comparison |
 | 5-9 | Two-stage Miller-compensated op-amp design | Done: gain, bandwidth and phase margin meet their targets at all 15 corner and temperature points; output swing target revised |
 | 10-13 | Op-amp layout, DRC, LVS, post-layout simulation | Done: DRC clean, LVS match, post-layout simulated |
-| 14-18 | Current-starved ring VCO | In progress |
-| 19-20 | Write-up | Not started |
+| 14-18 | Current-starved ring VCO, schematic to layout | Done: covers 200 to 800 MHz in the layout at all 15 corner and temperature points; DRC clean, LVS match |
+| 19-20 | Write-up | In progress |
 
 ## Repository layout
 
@@ -54,12 +54,20 @@ opamp/
   results.md             Results table and analysis
   hand_sizing.md         First design from the gm/ID charts
   design_history.md      Changes, mistakes, corrections and credits
+vco/
+  vco_stage.sch, .sym    One stage: an inverter between two current limiters
+  vco_core.sch, .sym     Five stages, bias pair and output buffer
+  tb_vco*.sch            Test benches: oscillation, tuning curve
+  run_*.sh               Scripts for the corners and the jitter
+  layout/                Magic layout, DRC and LVS script, extracted netlist,
+                         post-layout tuning curve
+  results/               Numbers and pictures
+  results.md             Results table and analysis
+  design_history.md      Mistakes, corrections and credits
 setup/
   designinit   Container settings that select the SKY130A PDK
 log.md         Daily log: what was done, what broke, next task
 ```
-
-A `vco/` folder is added when the sprint reaches it.
 
 ## Inverter: key results so far
 
@@ -108,6 +116,25 @@ Gain, bandwidth and phase margin also meet the targets in the layout at five pro
 
 The hand design needed six versions to get here. The changes, the mistakes and the part played by an AI assistant (Claude) are recorded in [opamp/design_history.md](opamp/design_history.md). Full analysis in [opamp/results.md](opamp/results.md).
 
+## Ring VCO: key results
+
+![Ring VCO layout](vco/results/layout_view.png)
+
+Five current-starved stages, 1.8 V supply, 10 fF load, typical corner, 27 C.
+
+| Quantity | Schematic | Layout |
+|---|---|---|
+| Frequency at vctrl = 0.8 / 1.0 / 1.8 V | 174 / 614 / 1354 MHz | 138 / 480 / 1044 MHz |
+| KVCO, 0.9 to 1.1 V | 2233 MHz/V | 1708 MHz/V |
+| Power at 0.8 / 1.0 / 1.8 V | 60 / 197 / 464 uW | 61 / 196 / 458 uW |
+| Frequency at 1.0 V over 15 corner points | 477 to 753 MHz | 385 to 584 MHz |
+| Lowest maximum over 15 corner points (target 800 MHz) | 1078 MHz | 840 MHz |
+| RMS period jitter at 1.0 V, white noise of limiters and bias | 1.59 ps (0.10 % of the period) | not run |
+
+The wires make the ring 20 to 23 % slower and leave its power almost unchanged. They add about 2 fF to nodes of only 8 fF. The first floorplan had longer wires and halved the frequency, so it was replaced.
+
+The mistakes and the part played by an AI assistant (Claude) are recorded in [vco/design_history.md](vco/design_history.md). Full analysis in [vco/results.md](vco/results.md).
+
 ## Reproducing the simulation
 
 1. Start IIC-OSIC-TOOLS with this repository's working folder mounted as `/foss/designs`.
@@ -118,3 +145,5 @@ The hand design needed six versions to get here. The changes, the mistakes and t
 6. Post-layout comparison: `cd /foss/designs/inverter/postlayout && ngspice tb_compare.spice`
 7. Op-amp, all schematic tests: `cd /foss/designs/opamp && bash run_all.sh`
 8. Op-amp layout: `cd /foss/designs/opamp/layout && bash check_layout.sh`, then `cd .. && bash run_postlayout.sh`
+9. Ring VCO: open `vco/tb_vco.sch` in xschem for the first oscillation, or `vco/tb_vco_tune.sch` for the tuning curve. Corners and jitter: `cd /foss/designs/vco && bash run_corners_vco.sh && bash run_jitter_vco.sh`
+10. Ring VCO layout: `cd /foss/designs/vco/layout && bash check_layout.sh vco_core && bash run_postlayout_vco.sh`

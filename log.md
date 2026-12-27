@@ -31,3 +31,9 @@ Three lines per day: what was done, what broke, and the first task for tomorrow.
 - **Done:** placed the eight blocks in Magic and wired them; DRC clean, LVS matches; the post-layout simulation shows the layout about 4 % slower (24.9 MHz against 26.0 MHz) and still within the targets at all corners. A script by Claude drew the first version of the wiring. That wiring was removed and drawn again by hand with typed commands, to learn how it works.
 - **Broke:** M5 was placed on top of M8; M7 was first created with one finger instead of seven; a metal 2 bar was 0.08 um too high to cover its vias; pressing the space bar in Magic switched tools and stopped the zoom keys.
 - **Next:** current-starved ring VCO (Day 14).
+
+## Days 14 to 18 (26 to 27 December)
+
+- **Done:** studied ring oscillators and current starving; drew the stage, the five-stage ring and the test bench; first oscillation at 387 MHz; swept the tuning curve at 15 corner and temperature points; widened the current limiters; simulated jitter (1.59 ps RMS); drew the layout with typed commands. DRC clean, LVS matches. The layout runs at 480 MHz against 614 MHz in the schematic and still covers 200 to 800 MHz at all 15 points.
+- **Broke:** the labels of stage 5 were off its pins, so the ring did not oscillate; the first sizes reached only 778 MHz at the slowest corner; the first floorplan halved the frequency, although it passed DRC and LVS. Details in `vco/design_history.md`.
+- **Next:** final documentation.

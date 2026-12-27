@@ -1,0 +1,151 @@
+* NGSPICE file created from vco_core.ext - technology: sky130A
+
+.subckt vco_core vctrl out GND VDD
+X0 GND vctrl x1/M2/D GND sky130_fd_pr__nfet_01v8 ad=0.435 pd=3.58 as=0.435 ps=3.58 w=1.5 l=0.5
+X1 x2/in x1/in x1/M2/D GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X2 x2/in x1/in x1/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=0.87 ps=6.58 w=3 l=0.15
+X3 VDD MB2/G x1/M4/D VDD sky130_fd_pr__pfet_01v8 ad=1.305 pd=9.58 as=1.305 ps=9.58 w=4.5 l=0.5
+X4 GND vctrl x2/M2/D GND sky130_fd_pr__nfet_01v8 ad=2.9 pd=24.06 as=0.725 ps=6.16 w=1.5 l=0.5
+X5 x3/in x2/in x2/M2/D GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0 ps=0 w=1 l=0.15
+X6 x3/in x2/in x2/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=2.175 ps=16.16 w=3 l=0.15
+X7 VDD MB2/G x2/M4/D VDD sky130_fd_pr__pfet_01v8 ad=8.7 pd=64.06 as=0 ps=0 w=4.5 l=0.5
+X8 GND vctrl x3/M2/D GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.725 ps=6.16 w=1.5 l=0.5
+X9 x4/in x3/in x3/M2/D GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0 ps=0 w=1 l=0.15
+X10 x4/in x3/in x3/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=2.175 ps=16.16 w=3 l=0.15
+X11 VDD MB2/G x3/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0 pd=0 as=0 ps=0 w=4.5 l=0.5
+X12 GND vctrl x4/M2/D GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.725 ps=6.16 w=1.5 l=0.5
+X13 x5/in x4/in x4/M2/D GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0 ps=0 w=1 l=0.15
+X14 x5/in x4/in x4/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=2.175 ps=16.16 w=3 l=0.15
+X15 VDD MB2/G x4/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0 pd=0 as=0 ps=0 w=4.5 l=0.5
+X16 GND vctrl x5/M2/D GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.725 ps=6.16 w=1.5 l=0.5
+X17 x1/in x5/in x5/M2/D GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0 ps=0 w=1 l=0.15
+X18 x1/in x5/in x5/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=2.175 ps=16.16 w=3 l=0.15
+X19 VDD MB2/G x5/M4/D VDD sky130_fd_pr__pfet_01v8 ad=0 pd=0 as=0 ps=0 w=4.5 l=0.5
+X20 GND vctrl MB2/G GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.435 ps=3.58 w=1.5 l=0.5
+X21 VDD MB2/G MB2/G VDD sky130_fd_pr__pfet_01v8 ad=0 pd=0 as=1.305 ps=9.58 w=4.5 l=0.5
+X22 out x1/in GND GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0 ps=0 w=1 l=0.15
+X23 out x1/in VDD VDD sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=0 ps=0 w=3 l=0.15
+C0 x1/M2/D x1/M4/D 0.00948f
+C1 x1/M2/D x2/M2/D 0.02185f
+C2 x1/M2/D x2/in 0.16352f
+C3 x1/M2/D vctrl 0.07933f
+C4 x1/M2/D x1/in 0.02433f
+C5 x1/M2/D MB2/G 0
+C6 x1/M2/D VDD 0.00337f
+C7 x1/M4/D x2/in 0.48522f
+C8 x1/M4/D x2/M4/D 0.02115f
+C9 x1/M4/D vctrl 0
+C10 x1/M4/D x1/in 0.05129f
+C11 x1/M4/D MB2/G 0.17036f
+C12 x1/M4/D VDD 0.90885f
+C13 x2/M2/D x2/in 0.08758f
+C14 x2/M2/D x2/M4/D 0.00197f
+C15 x2/M2/D x3/M2/D 0.02185f
+C16 x2/M2/D x3/in 0.16352f
+C17 x2/M2/D vctrl 0.07993f
+C18 x2/M2/D x1/in 0.00485f
+C19 x2/M2/D MB2/G 0
+C20 x2/M2/D VDD 0
+C21 x2/in x2/M4/D 0.19779f
+C22 x2/in x3/M2/D 0
+C23 x2/in x3/in 0.18901f
+C24 x2/in x3/M4/D 0
+C25 x2/in vctrl 0.01621f
+C26 x2/in x1/in 0.3542f
+C27 x2/in MB2/G 0.01301f
+C28 x2/in VDD 0.28173f
+C29 x2/M4/D x3/in 0.48522f
+C30 x2/M4/D x3/M4/D 0.02115f
+C31 x2/M4/D vctrl 0
+C32 x2/M4/D x1/in 0.01677f
+C33 x2/M4/D MB2/G 0.17313f
+C34 x2/M4/D VDD 1.1519f
+C35 x3/M2/D x3/in 0.08758f
+C36 x3/M2/D x3/M4/D 0.00197f
+C37 x3/M2/D x4/M2/D 0.02185f
+C38 x3/M2/D x4/in 0.16352f
+C39 x3/M2/D vctrl 0.07993f
+C40 x3/M2/D x1/in 0.0045f
+C41 x3/M2/D MB2/G 0.00141f
+C42 x3/M2/D VDD 0
+C43 x3/in x3/M4/D 0.19779f
+C44 x3/in x4/M2/D 0
+C45 x3/in x4/in 0.18901f
+C46 x3/in x4/M4/D 0
+C47 x3/in vctrl 0.01621f
+C48 x3/in x1/in 0.17022f
+C49 x3/in MB2/G 0.01566f
+C50 x3/in VDD 0.28287f
+C51 x3/M4/D x4/in 0.48522f
+C52 x3/M4/D x4/M4/D 0.02115f
+C53 x3/M4/D vctrl 0
+C54 x3/M4/D x1/in 0.01642f
+C55 x3/M4/D MB2/G 0.17473f
+C56 x3/M4/D VDD 1.1519f
+C57 x4/M2/D x4/in 0.08738f
+C58 x4/M2/D x4/M4/D 0.00197f
+C59 x4/M2/D vctrl 0.07993f
+C60 x4/M2/D x5/M2/D 0.02185f
+C61 x4/M2/D x5/in 0.16352f
+C62 x4/M2/D x1/in 0.0045f
+C63 x4/M2/D MB2/G 0.00298f
+C64 x4/M2/D VDD 0
+C65 x4/in x4/M4/D 0.19777f
+C66 x4/in vctrl 0.0162f
+C67 x4/in x5/M2/D 0
+C68 x4/in x5/in 0.18901f
+C69 x4/in x1/in 0.16921f
+C70 x4/in MB2/G 0.01937f
+C71 x4/in x5/M4/D 0
+C72 x4/in VDD 0.28286f
+C73 x4/M4/D vctrl 0
+C74 x4/M4/D x5/in 0.48522f
+C75 x4/M4/D x1/in 0.01642f
+C76 x4/M4/D MB2/G 0.17884f
+C77 x4/M4/D x5/M4/D 0.02115f
+C78 x4/M4/D VDD 1.1519f
+C79 vctrl x5/M2/D 0.08029f
+C80 vctrl x5/in 0.0162f
+C81 vctrl x1/in 0.14645f
+C82 vctrl MB2/G 0.10928f
+C83 vctrl x5/M4/D 0
+C84 vctrl VDD 0.00691f
+C85 vctrl out 0.00641f
+C86 x5/M2/D x5/in 0.08738f
+C87 x5/M2/D x1/in 0.16802f
+C88 x5/M2/D MB2/G 0.01033f
+C89 x5/M2/D x5/M4/D 0.00197f
+C90 x5/M2/D VDD 0
+C91 x5/in x1/in 0.35822f
+C92 x5/in MB2/G 0.02859f
+C93 x5/in x5/M4/D 0.19777f
+C94 x5/in VDD 0.28311f
+C95 x1/in MB2/G 0.1845f
+C96 x1/in x5/M4/D 0.50163f
+C97 x1/in VDD 0.7907f
+C98 x1/in out 0.20064f
+C99 MB2/G x5/M4/D 0.19555f
+C100 MB2/G VDD 4.60969f
+C101 MB2/G out 0.03274f
+C102 x5/M4/D VDD 1.1667f
+C103 VDD out 0.58777f
+C104 out GND 0.46782f
+C105 VDD GND 14.41979f
+C106 x5/M4/D GND 0.28415f
+C107 MB2/G GND 1.44953f
+C108 x1/in GND 0.67874f
+C109 x5/in GND 0.20577f
+C110 x5/M2/D GND 0.58459f
+C111 vctrl GND 3.02063f
+C112 x4/M4/D GND 0.28415f
+C113 x4/in GND 0.20552f
+C114 x4/M2/D GND 0.57172f
+C115 x3/M4/D GND 0.28415f
+C116 x3/in GND 0.20558f
+C117 x3/M2/D GND 0.57172f
+C118 x2/M4/D GND 0.28415f
+C119 x2/in GND 0.21231f
+C120 x2/M2/D GND 0.57172f
+C121 x1/M4/D GND 0.28418f
+C122 x1/M2/D GND 0.4958f
+.ends
