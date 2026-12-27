@@ -1,6 +1,5 @@
 #!/bin/bash
-# Jitter of the ring VCO at vctrl = 1.0 V (tt, 27 C). Uses the netlist of tb_vco.sch.
-# Use:  bash /foss/designs/vco/run_jitter_vco.sh      Results: jitter_vco.txt, jitter_vco.png
+# Jitter of the VCO at vctrl = 1.0 V, tt, 27 C
 export PDK_ROOT=/foss/pdks; source /foss/designs/.designinit
 D=/foss/designs/vco; W=$(mktemp -d); cd $D
 xschem -n -s -q -x -o "$W" $D/tb_vco.sch > "$W/netlist.log" 2>&1

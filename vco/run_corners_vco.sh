@@ -1,14 +1,12 @@
 #!/bin/bash
-# Runs the tuning curve of tb_vco_tune.sch at 5 process corners and 3 temperatures.
-# Use:  bash /foss/designs/vco/run_corners_vco.sh      Result: vco_corners.txt
+# Tuning curve at 5 corners and 3 temperatures, output in vco_corners.txt
 export PDK_ROOT=/foss/pdks; source /foss/designs/.designinit
-D=/foss/designs/vco; W=$(mktemp -d); cd $D      # xschem finds vco_core.sym only from this folder
+D=/foss/designs/vco; W=$(mktemp -d); cd $D
 xschem -n -s -q -x -o "$W" $D/tb_vco_tune.sch > "$W/netlist.log" 2>&1
 cd "$W"
-# one thread per run, 8 runs side by side: much faster than 8 threads each
 cat "$SPICE_USERINIT_DIR/spinit" ~/.spiceinit 2>/dev/null | sed "s/num_threads=[0-9]*/num_threads=1/" > .spiceinit; export SPICE_USERINIT_DIR="$W" OMP_NUM_THREADS=1
 grep -q "x1 .*vco_core$" tb_vco_tune.spice && ! grep -q "IS MISSING" tb_vco_tune.spice || { echo "Netlist failed, see $W/netlist.log"; exit 1; }
-one() {                                  # $1 = corner, $2 = temperature
+one() {  # corner temp
   mkdir "$1_$2"; cd "$1_$2"
   sed -e "s#sky130.lib.spice tt#sky130.lib.spice $1#" -e "s#^\.ic #.temp $2\n.ic #" -e "s# \.ic # .temp $2\n.ic #" \
       -e "s#$D/tuning.txt#tuning.txt#" -e '/^ *plot /d' -e 's/^\.endc.*/quit\n.endc/' \

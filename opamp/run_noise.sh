@@ -1,13 +1,11 @@
 #!/bin/bash
-# Noise test: input-referred noise at tt, 27 C.
-# First press Netlist in xschem on tb_opamp_rej.sch.
-# Usage: bash run_noise.sh
+# Input-referred noise, tt, 27 C
+# Netlist tb_opamp_rej.sch in xschem first
 NET=${1:-/headless/.xschem/simulations/tb_opamp_rej.spice}
 DECK=/tmp/noise.spice
 LOG=/tmp/noise.log
 [ -f "$NET" ] || { echo "Netlist not found: $NET"; exit 1; }
 
-# Copy the netlist without its control block, then add the noise commands.
 awk 'tolower($1)==".control"{skip=1} !skip && tolower($1)!=".end"{print} tolower($1)==".endc"{skip=0}' "$NET" > "$DECK"
 cat >> "$DECK" <<'EOF'
 .option sparse

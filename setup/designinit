@@ -1,4 +1,4 @@
-# Use the SkyWater 130 nm PDK for this sprint (read at every container start)
+# use the sky130A PDK
 export PDK=sky130A
 export PDKPATH=$PDK_ROOT/$PDK
 export STD_CELL_LIBRARY=sky130_fd_sc_hd

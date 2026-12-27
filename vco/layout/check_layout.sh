@@ -1,6 +1,6 @@
 #!/bin/bash
-# Checks the saved VCO layout: DRC, then LVS against the schematic, then extracts the wire capacitances.
-# Use:  bash check_layout.sh vco_stage     or     bash check_layout.sh vco_core      (save in Magic first)
+# DRC, LVS and capacitance extraction of the VCO layout
+# Usage: bash check_layout.sh vco_stage | vco_core
 C=${1:-vco_stage}; HERE=${LAYDIR:-$(cd "$(dirname "$0")" && pwd)}; SCH=/foss/designs/vco; OUT=$HERE/checks; W=$(mktemp -d)
 export PDK=sky130A PDK_ROOT=${PDK_ROOT:-/foss/pdks}
 [ -f "$HERE/$C.mag" ] || { echo "$C.mag not found. Save it in Magic with: writeall force"; exit 1; }

@@ -1,12 +1,10 @@
 #!/bin/bash
-# Runs every op-amp test on the saved schematics and collects the numbers in results.txt.
-# Save your schematics first. Nothing has to be pressed in xschem.
-# Usage: bash run_all.sh
+# Runs all op-amp tests, output in results.txt
 cd "$(dirname "$0")" || exit 1
 SIM=/headless/.xschem/simulations
 OUT=results.txt
 
-# 1. Make fresh netlists, the same as pressing Netlist in xschem.
+# netlists
 for t in ac rej tran swing; do
   f=$SIM/tb_opamp_$t.spice
   touch /tmp/before_netlist
@@ -14,7 +12,6 @@ for t in ac rej tran swing; do
   [ "$f" -nt /tmp/before_netlist ] || { echo "Netlist failed for $t, see /tmp/netlist_$t.log"; exit 1; }
 done
 
-# 2. Run one test bench without its plots and print its measurements.
 measure() {
   sed '/^ *plot /d' "$SIM/tb_opamp_$1.spice" > /tmp/all_$1.spice
   ngspice -b /tmp/all_$1.spice > /tmp/all_$1.log 2>&1

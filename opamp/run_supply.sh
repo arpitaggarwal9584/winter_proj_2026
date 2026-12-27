@@ -1,7 +1,6 @@
 #!/bin/bash
-# Operating point, input range, settling time and supply-voltage test of the op-amp.
-# Run layout/check_layout.sh first: it makes layout/checks/opamp_core_pex.spice.
-# Usage: bash run_supply.sh     (results go to operating_point.txt and supply.txt)
+# Operating point, input range, settling and supply test of the op-amp
+# Run layout/check_layout.sh first
 cd "$(dirname "$0")" || exit 1
 PEX=${PEX:-$PWD/layout/checks/opamp_core_pex.spice}; R=${RESDIR:-$PWD}; W=$(mktemp -d); export W
 [ -f "$PEX" ] || { echo "Run layout/check_layout.sh first"; exit 1; }
@@ -9,7 +8,7 @@ mkdir -p "$W/sch" "$W/lay"
 cat "$SPICE_USERINIT_DIR/spinit" ~/.spiceinit 2>/dev/null | sed "s/num_threads=[0-9]*/num_threads=1/" > "$W/.spiceinit"
 export SPICE_USERINIT_DIR="$W" OMP_NUM_THREADS=1
 
-# 1. Netlist the AC and step benches, without their control blocks. Then make copies that use the layout.
+# netlists, with a second copy that uses the layout
 for t in ac tran; do
   xschem -n -s -q -x -o "$W" tb_opamp_$t.sch > "$W/xschem_$t.log" 2>&1
   [ -f "$W/tb_opamp_$t.spice" ] || { echo "Netlist failed, see $W/xschem_$t.log"; exit 1; }
@@ -21,7 +20,7 @@ for t in ac tran; do
   grep -q nfet_01v8_9LYA6Q "$W/lay/$t.spice" || { echo "Could not insert the layout for $t"; exit 1; }
 done
 
-# 2. Operating point of every transistor in the schematic.
+# operating point
 { cat "$W/sch/ac.spice"; printf '.control\nop\nshow m : id gm gds vgs vds vth vdsat\nprint v(vout) i(vdd)\nquit\n.endc\n.end\n'; } > "$W/op.spice"
 ngspice -b "$W/op.spice" > "$W/op.log" 2>&1
 python3 - > "$R/operating_point.txt" <<'P'
@@ -41,8 +40,8 @@ for d in sorted(rows):
 P
 cat "$R/operating_point.txt"
 
-# 3. AC test at 3 supplies, 5 corners and 3 temperatures; input range and settling at tt, 27 C.
-run() {            # $1 = version, $2 = supply, $3 = corner, $4 = input voltage
+# supply test, then input range and settling
+run() {  # version supply corner vin
   f=$W/$1/$4_$2_$3; sed -E -e "s|^(\.lib .*sky130\.lib\.spice) +[a-z]+|\1 $3|I" -e "s|^(Vdd VDD GND) 1.8|\1 $2|" -e "s|^(V2 .*DC) 1.0|\1 $4|" "$W/$1/ac.spice" > $f.spice
   grep -q "^Vdd VDD GND $2" $f.spice || { echo "No supply line"; exit 1; }
   grep -q "^V2 .*DC $4 " $f.spice || { echo "No input line"; exit 1; }

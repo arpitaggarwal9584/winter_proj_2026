@@ -1,6 +1,6 @@
 #!/bin/bash
-# Checks the saved layout: DRC, then LVS against ../opamp_core.sch, then extracts the wire capacitances.
-# Usage: bash check_layout.sh     (save the layout in Magic first)
+# DRC, LVS and capacitance extraction of the op-amp layout
+# Usage: bash check_layout.sh
 cd "$(dirname "$0")" || exit 1
 HERE=$PWD
 OUT=$HERE/checks

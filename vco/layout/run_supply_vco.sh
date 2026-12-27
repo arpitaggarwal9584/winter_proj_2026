@@ -1,18 +1,17 @@
 #!/bin/bash
-# Tuning curve of the drawn VCO at supplies of 1.62, 1.8 and 1.98 V, 5 corners and 3 temperatures.
-# Run  bash check_layout.sh vco_core  first.   Results: ../supply_vco.txt
+# Tuning curve of the VCO layout at 1.62, 1.8 and 1.98 V
+# Run check_layout.sh vco_core first
 export PDK_ROOT=/foss/pdks; source /foss/designs/.designinit
 HERE=${LAYDIR:-$(cd "$(dirname "$0")" && pwd)}; D=/foss/designs/vco; R=${RESDIR:-$D}; export PEX=$HERE/checks/vco_core_pex.spice D R; W=$(mktemp -d)
 [ -f "$PEX" ] || { echo "Run check_layout.sh vco_core first"; exit 1; }
 cd $D; xschem -n -s -q -x -o "$W" $D/tb_vco_tune.sch > "$W/netlist.log" 2>&1; cd "$W"
 cat "$SPICE_USERINIT_DIR/spinit" ~/.spiceinit 2>/dev/null | sed "s/num_threads=[0-9]*/num_threads=1/" > .spiceinit; export SPICE_USERINIT_DIR="$W" OMP_NUM_THREADS=1
-# Put the extracted layout in place of the schematic of vco_core. The source and drain resistance
-# (nrd, nrs = 0.29/W) is added back, because the extraction leaves it out.
+# use the extracted layout, with nrd and nrs added back
 python3 - <<'P' || exit 1
 import os, re
 t = open("tb_vco_tune.spice").read(); p = re.sub(r"\n\+", " ", open(os.environ["PEX"]).read())
 body = re.search(r"(?ims)^\.subckt vco_core .*?\n(.*?)^\.ends", p).group(1).split("\n")
-# Magic calls the ring node n0 "x1/in". It gets its schematic name back, so the start-up line ".ic v(x1.n0)=0" finds it.
+# rename the ring node so that .ic finds it
 body = [re.sub(r"(?<=\s)x1/in(?=\s|$)", "n0", l) for l in body]
 for i, l in enumerate(body):
     m = re.search(r"(?i)\bw=([\d.]+)", l)
@@ -20,9 +19,8 @@ for i, l in enumerate(body):
 m = re.search(r"(?ims)^\.subckt vco_core (.*?)$(.*?)^\.ends", t)
 open("layout.spice", "w").write(t[:m.start()] + f".subckt vco_core {m.group(1)}\n" + "\n".join(body) + "\n.ends" + t[m.end():])
 P
-one() {                                  # $1 = version, $2 = corner, $3 = temperature, $4 = supply
+one() {  # version corner temp supply
   mkdir "$1_$2_$3_$4"; cd "$1_$2_$3_$4"
-  # vctrl stops at the supply; the crossing level is half the supply
   case $4 in 1.62) L="1.62";; 1.8) L="1.7 1.8";; *) L="1.7 1.8 1.9 1.98";; esac
   sed -e "s#sky130.lib.spice tt#sky130.lib.spice $2#" -e "s#^\.ic #.temp $3\n.ic #" -e "s# \.ic # .temp $3\n.ic #" \
       -e "s#$D/tuning.txt#tuning.txt#" -e '/^ *plot /d' -e 's/^\.endc.*/quit\n.endc/' \

@@ -1,8 +1,7 @@
 #!/bin/bash
-# Monte Carlo test: random mismatch between transistors (tt_mm corner, 27 C).
-# First press Netlist in xschem on tb_opamp_rej.sch.
-# Usage: bash run_mc.sh        (200 runs)
-#        bash run_mc.sh 20     (quick trial)
+# Monte Carlo mismatch test, 27 C
+# Netlist tb_opamp_rej.sch in xschem first
+# Usage: bash run_mc.sh [runs]
 N=${1:-200}
 NET=${2:-/headless/.xschem/simulations/tb_opamp_rej.spice}
 OUT=mc.txt
@@ -10,12 +9,11 @@ DECK=/tmp/mc.spice
 LOG=/tmp/mc.log
 [ -f "$NET" ] || { echo "Netlist not found: $NET"; exit 1; }
 
-# Copy the netlist: change the corner to tt_mm and leave out the old control block.
+# switch to the mismatch corner
 sed -E "s|^(\.lib .*sky130\.lib\.spice) +[a-z_]+|\1 tt_mm|I" "$NET" \
   | awk 'tolower($1)==".control"{skip=1} !skip && tolower($1)!=".end"{print} tolower($1)==".endc"{skip=0}' > "$DECK"
 grep -qiE "^\.lib .*sky130\.lib\.spice tt_mm" "$DECK" || { echo "No .lib line found in $NET"; exit 1; }
 
-# Each run draws new random transistors, then measures the offset, gain, CMRR and PSRR at 10 Hz.
 cat >> "$DECK" <<EOF
 .control
 setseed 1
