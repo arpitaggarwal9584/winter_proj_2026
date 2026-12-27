@@ -4,7 +4,6 @@
 
 | Mistake | Effect | Correction |
 |---|---|---|
-| The labels of stage 5 were beside its pins, not on them | The ring was open and did not oscillate | Labels deleted and placed again with `name_labels.tcl` |
 | The first sizing search left out the source and drain resistance, and left no margin for wires | The slowest corner reached 778 MHz instead of 800 MHz | Limiters made 1.5 times wider |
 | The first floorplan had long wires between the stages | Frequency fell from 614 to 327 MHz, and ss at 125 C reached only 596 MHz | New floorplan with stacked transistors: 480 MHz |
 
