@@ -2,9 +2,9 @@
 
 A Miller-compensated two-stage op-amp in SKY130, 1.8 V supply, 2 pF load. It has an nFET input pair (M1, M2), a pFET mirror load (M3, M4) and a pFET common-source output stage (M6).
 
-![Schematic](results/two_stage_opamp.png)
+![xschem schematic of the op-amp](results/schematic.png)
 
-The drawing leaves out the resistor Rz, which sits in series with Cc between node X and the output.
+R1 and C1 at the right are Rz and Cc, in series between node X and the output. The four transistors at the bottom are the dummies.
 
 ## Final sizes
 
@@ -38,6 +38,8 @@ The layout column includes the capacitance of every wire.
 
 The original swing target was 0.2 to 1.6 V, and the design does not meet it. M6 and M7 need about 0.2 V each to stay in saturation, and doubling the widths of M3 to M8 widened the swing by only about 0.06 V. The target was therefore revised.
 
+![Gain and phase with bandwidth and phase margin marked](../docs/images/bode.png)
+
 ## Worst of 15 corner and temperature points
 
 Corners tt, ss, ff, sf and fs at -40, 27 and 125 C. SKY130 names the pFET first, so sf means slow pFET and fast nFET.
@@ -61,6 +63,18 @@ The extraction finds 39 fF of extra capacitance between the plates of Cc, about 
 DRC: 0 errors. LVS: circuits match uniquely. The input pair is common-centroid, the mirror is symmetric about its centre, and a guard ring surrounds every transistor block and Rz. The net map below gives each net its own colour.
 
 ![Net map](results/net_map.png)
+
+## Test benches
+
+Each bench drives the same op-amp symbol with a 1.8 V supply, a 15 uA reference current and a 2 pF load.
+
+| Gain and phase | CMRR and PSRR |
+|---|---|
+| ![AC test bench](results/testbench_ac.png) | ![Rejection test bench](results/testbench_rej.png) |
+| **Output swing** | **Step response and slew rate** |
+| ![Swing test bench](results/testbench_swing.png) | ![Step test bench](results/testbench_tran.png) |
+
+In the first two benches, R1 (1 Gohm) and C2 (1 F) set the DC operating point and leave the loop open for signals. V3 adds the common-mode signal for the CMRR test.
 
 ## Not covered
 

@@ -2,9 +2,7 @@
 
 Three analog circuits designed in the open SkyWater 130 nm process (SKY130), each taken from schematic to a checked layout with free tools. All results come from simulation. No chip was made.
 
-| Two-stage op-amp | Ring VCO |
-|---|---|
-| <img src="opamp/results/layout_view.png" width="420" alt="Op-amp layout"> | <img src="vco/results/layout_view.png" width="420" alt="Ring VCO layout"> |
+![Layouts of the three circuits, not to the same scale](docs/images/layouts.png)
 
 ## Results
 
@@ -21,8 +19,11 @@ The layout columns include the capacitance of the drawn wires. "Worst case" is t
 | CMRR / PSRR | >= 70 / 60 dB | 81.6 / 72.0 dB | not run |
 | Output swing | 0.35 to 1.45 V (revised) | 0.33 to 1.48 V | not run |
 | Offset, 3 sigma (schematic) | <= 5 mV | 4.4 mV | not run |
+| Layout size | | 52 x 39 um | |
 
 The first swing target was 0.2 to 1.6 V. The design missed it, so the target was revised.
+
+<img src="docs/images/bode.png" width="620" alt="Gain and phase of the op-amp with bandwidth and phase margin marked">
 
 **Ring VCO** (1.8 V supply, 10 fF load)
 
@@ -33,6 +34,7 @@ The first swing target was 0.2 to 1.6 V. The design missed it, so the target was
 | Power at 1.0 V control | | 196 uW | |
 | Gain K_VCO, 0.9 to 1.1 V | | 1708 MHz/V | |
 | RMS period jitter at 1.0 V (schematic) | | 1.59 ps | |
+| Layout size | | 12.1 x 15.1 um | |
 
 The full range of 200 to 800 MHz is covered at all 15 points.
 
@@ -42,6 +44,7 @@ The full range of 200 to 800 MHz is covered at all 15 points.
 |---|---|---|
 | Switching voltage | 0.893 V | not run |
 | Average delay | 39.5 ps | 44.3 ps |
+| Layout size | | 2.1 x 9.6 um |
 
 **Layout checks.** All three layouts have no design rule errors (DRC), and each one matches its schematic (LVS). The reports are in [inverter/lvs](inverter/lvs), [opamp/layout/checks](opamp/layout/checks) and [vco/layout/checks](vco/layout/checks).
 

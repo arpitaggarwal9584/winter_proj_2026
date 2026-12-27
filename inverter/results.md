@@ -2,6 +2,8 @@
 
 ## Setup
 
+<img src="results/schematic.png" width="300" alt="xschem schematic of the inverter">
+
 - Process: SKY130A, 1.8 V devices (`nfet_01v8`, `pfet_01v8`), typical corner (tt), 27 C
 - Supply: VDD = 1.8 V
 - Sizes: L = 0.15 um for both; W_n = 1 um; W_p = 2 um, then 3 um
