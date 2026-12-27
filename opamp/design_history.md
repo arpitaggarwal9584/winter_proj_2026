@@ -61,31 +61,3 @@ The hand design used VGS1 = 0.68 V, read from a sweep with the source at ground.
 | UGB would fail in the ss corner | 20.5 MHz, only 1 % lower than tt | Iref fixes the current, so gm changes little |
 | M6 would carry about 108 uA (V1) | 95.3 uA | scaling a W = 5 um sweep to W = 39 um is not exact |
 | sf means slow nFET and fast pFET | the opposite in SKY130 | SKY130 names the pFET first; the node voltages and the model files both show it |
-
-## 4. Schematic and test bench mistakes
-
-| Mistake | Symptom | Correction |
-|---|---|---|
-| GND pin placed on the bias wire | bias shorted to ground, sources of M5, M7, M8 open | pin moved, sources labelled GND |
-| M8 drain not joined to its gate | no bias current would flow | diode wire added |
-| Two names (bias and iref) on one net | "Net shorted", then "unknown subckt" in ngspice | bias label removed |
-| Labels off the grid | op-amp output named net1 instead of vout | labels deleted and placed again |
-| VDD source upside down | supply of -1.8 V | source rotated |
-| V3 missing in the CMRR bench | CMRR read exactly 0 dB | source added under Cf |
-| Older schematic saved over the new one | sizes back to V2 | restored; old file kept as a backup |
-
-Lesson: an impossible value, such as a CMRR of exactly 0 dB, points to the test bench and not to the circuit.
-
-## 5. Layout mistakes and corrections
-
-| Mistake | Correction |
-|---|---|
-| M5 placed on top of M8 | block selected and moved |
-| M7 first created with 1 finger instead of 7 | deleted and created again |
-| Resistor type 0p35 chosen instead of 0p69 | type corrected before placing |
-| Layout saved with only part of the blocks in the file | all blocks placed, then saved again |
-| vinp bar drawn 0.08 um too high, so its vias would stick out under it (DRC error) | a second, lower box painted over it |
-| First wiring script gave 520 DRC errors: metal 1 too close, via pads missing | script corrected to 0 errors on a copy |
-| Numbers in Magic's top bar misread | they give the pointer position and its distance from the box corner |
-
-Lesson: save after every net, and run DRC after every block instead of at the end.
