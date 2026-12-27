@@ -4,6 +4,10 @@ A 20-day winter project (12 to 31 December 2026) in analog IC design, using only
 
 Each result is compared with the hand analysis from Sedra and Smith, *Microelectronic Circuits* (7th edition), to show where the textbook model holds and where a real short-channel process differs.
 
+**The whole project in one document: [PROJECT.md](PROJECT.md).** It covers the theory, the designs, the results and the lessons.
+
+AI tools were used to speed up parts of the design, the scripts and the writing.
+
 ## Tools
 
 | Tool | Use |
@@ -53,7 +57,7 @@ opamp/
   results/               Numbers and pictures
   results.md             Results table and analysis
   hand_sizing.md         First design from the gm/ID charts
-  design_history.md      Changes, mistakes, corrections and credits
+  design_history.md      Changes, mistakes and corrections
 vco/
   vco_stage.sch, .sym    One stage: an inverter between two current limiters
   vco_core.sch, .sym     Five stages, bias pair and output buffer
@@ -63,9 +67,10 @@ vco/
                          post-layout tuning curve
   results/               Numbers and pictures
   results.md             Results table and analysis
-  design_history.md      Mistakes, corrections and credits
+  design_history.md      Mistakes and corrections
 setup/
   designinit   Container settings that select the SKY130A PDK
+PROJECT.md     The whole project in one document (pictures in docs/images/)
 log.md         Daily log: what was done, what broke, next task
 ```
 
@@ -114,7 +119,7 @@ Typical corner, 27 C, 1.8 V supply, 2 pF load.
 
 Gain, bandwidth and phase margin also meet the targets in the layout at five process corners and three temperatures (worst case 70.6 dB, 20.2 MHz, 65.3 deg). The output swing is 0.33 to 1.48 V; the original target of 0.2 to 1.6 V was missed and then revised.
 
-The hand design needed six versions to get here. The changes, the mistakes and the part played by an AI assistant (Claude) are recorded in [opamp/design_history.md](opamp/design_history.md). Full analysis in [opamp/results.md](opamp/results.md).
+The hand design needed six versions to get here. The changes and the mistakes are recorded in [opamp/design_history.md](opamp/design_history.md). Full analysis in [opamp/results.md](opamp/results.md).
 
 ## Ring VCO: key results
 
@@ -133,7 +138,7 @@ Five current-starved stages, 1.8 V supply, 10 fF load, typical corner, 27 C.
 
 The wires make the ring 20 to 23 % slower and leave its power almost unchanged. They add about 2 fF to nodes of only 8 fF. The first floorplan had longer wires and halved the frequency, so it was replaced.
 
-The mistakes and the part played by an AI assistant (Claude) are recorded in [vco/design_history.md](vco/design_history.md). Full analysis in [vco/results.md](vco/results.md).
+The mistakes and their corrections are recorded in [vco/design_history.md](vco/design_history.md). Full analysis in [vco/results.md](vco/results.md).
 
 ## Reproducing the simulation
 

@@ -83,6 +83,18 @@ Plots: `results/11` (LVS), `results/12` (measurements), `results/13` (waveforms)
 3. **The out-to-in capacitance counts almost double** (the Miller effect). Input and output swing in opposite directions, so this capacitor sees close to twice the voltage change. It also makes the overshoot past the rails at each input edge slightly larger.
 4. **The schematic delays here are 1 to 2 ps below the Day 1 values.** The Day 1 xschem netlist also included a small source and drain series resistance (`nrd`, `nrs`), which Magic's extraction does not produce. Both versions in this comparison leave it out, so the comparison stays like for like.
 
-## Comparison with Sedra and Smith (to be completed)
+## Comparison with Sedra and Smith
 
-The trends above match Sedra's square-law analysis. A numeric comparison (hand predictions of V_M, t_PHL and t_PLH against simulation) will be added once k'_n, k'_p and V_t for SKY130 are extracted in the gm/ID characterisation (Days 3 and 4).
+The hand values use the square law with the parameters fitted in the [gm/ID characterisation](../gmid/results.md) at L = 0.15 um: k'n = 125 and k'p = 40 uA/V^2, V_tn = 0.56 V and abs(V_tp) = 0.65 V. The delays here use an input edge with no rise time, as the textbook formula assumes, so they differ from the delays in the tables above.
+
+| Quantity | By hand | Simulated | Hand error |
+|---|---|---|---|
+| V_M, W_p = 2 um | 0.823 V | 0.872 V | -6 % |
+| V_M, W_p = 3 um | 0.853 V | 0.893 V | -4 % |
+| NM_L / NM_H, W_p = 3 um | 0.825 / 0.825 V | 0.765 / 0.781 V | +8 / +6 % |
+| t_PHL, W_p = 3 um | 22.4 ps | 33.1 ps | -32 % |
+| t_PLH, W_p = 3 um | 24.7 ps | 29.0 ps | -15 % |
+
+The voltages agree well. The delays do not, because the square law promises too much current. At V_GS = 1.8 V it gives 643 uA per um of nFET width, and the simulation gives 431 uA. Velocity saturation is the likely cause.
+
+The charge balance behind the delay formula still holds. Moving 15.4 fF through 0.9 V with the simulated 431 uA takes 32.2 ps, close to the simulated 33.1 ps. The 15.4 fF is the 10 fF load plus 5.4 fF of the transistors' own capacitance.
