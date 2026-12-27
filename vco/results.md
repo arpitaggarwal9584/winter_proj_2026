@@ -38,6 +38,7 @@ Typical corner (tt), 27 C, unless stated.
 | Lowest maximum over 15 corner points | 1078 MHz (ss, 125 C) | 840 MHz (ss, 125 C) |
 | Covers 200 to 800 MHz at all 15 points | yes | yes |
 | RMS period jitter at 1.0 V, white noise of limiters and bias | 1.59 ps (0.10 % of the period) | not run |
+| Layout size | | 12.1 x 15.1 um |
 | DRC errors / LVS | | 0 / circuits match uniquely |
 
 The layout column includes the capacitance of the wires. It does not include their resistance.
@@ -101,6 +102,18 @@ Schematic: `results/vco_corners.txt`. Layout: `results/postlayout_vco.txt`. SKY1
 - At 0.8 V a hot ring is faster, because the threshold voltage falls. At 1.8 V it is slower, because mobility falls.
 - The tightest point is ss at 125 C. Its maximum in the layout is 840 MHz, which is 5 % above the target.
 
+## Supply voltage
+
+Layout, with vctrl from 0.7 V up to the supply. The first two columns are at tt and 27 C.
+
+| Supply | Frequency at 1.0 V | Highest frequency | Lowest maximum over 15 points | Points that cover 200 to 800 MHz |
+|---|---|---|---|---|
+| 1.62 V | 456 MHz | 802 MHz | 673 MHz (ss, 125 C) | 8 of 15 |
+| 1.80 V | 480 MHz | 1044 MHz | 840 MHz (ss, 125 C) | 15 of 15 |
+| 1.98 V | 475 MHz | 1271 MHz | 996 MHz (ss, 125 C) | 15 of 15 |
+
+A lower supply also lowers the highest control voltage, so the ring cannot reach its full current. At a fixed vctrl of 1.0 V the supply matters much less, because vctrl sets the current. The full table is in [results/supply_vco.txt](results/supply_vco.txt).
+
 ## Jitter
 
 ![Jitter](results/jitter_vco.png)
@@ -125,7 +138,7 @@ The timing error grows with the number of periods, because nothing in a free-run
 
 ![Layout](results/layout_view.png)
 
-The four transistors of a stage are stacked, M1 at the bottom and M4 at the top. The input and output wires are only 1 to 2 um long. Neighbouring stages share their guard rings. The ring measures about 12 x 15 um.
+The four transistors of a stage are stacked, M1 at the bottom and M4 at the top. The input and output wires are only 1 to 2 um long. Neighbouring stages share their guard rings. The layout measures 12.1 x 15.1 um.
 
 ![Before and after layout](results/postlayout_vco.png)
 
@@ -136,6 +149,7 @@ The op-amp lost only 4 % of its bandwidth in layout. Its bandwidth depends on a 
 ## Limits of these results
 
 - KVCO is high (1708 MHz/V in the layout). A 1 mV disturbance on vctrl moves the frequency by about 1.7 MHz.
+- The range of 200 to 800 MHz is not covered at every point with a 1.62 V supply.
 - Wire resistance is not extracted.
 - Jitter was simulated on the schematic only.
 - All results come from simulation. No chip was made.

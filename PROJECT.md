@@ -136,7 +136,7 @@ Matching decides the floorplan. The fingers of M1 and M2 alternate around a comm
 
 *Layout of the op-amp. The capacitor takes up the most area*
 
-The layout passes DRC and LVS. It keeps the gain at 74.6 dB and loses 4 % of the bandwidth, which falls from 26.0 to 24.9 MHz. The wires add 39 fF across $`C_c`$, about 5 % of its value. At all 15 points the gain, bandwidth and phase margin meet their targets. The tightest margins are 0.6 dB of gain and 0.2 MHz of bandwidth.
+The layout passes DRC and LVS. It keeps the gain at 74.6 dB and loses 4 % of the bandwidth, which falls from 26.0 to 24.9 MHz. The wires add 39 fF across $`C_c`$, about 5 % of its value. The op-amp uses 244 µW. With a 1.8 V supply, the gain, bandwidth and phase margin meet their targets at all 15 points. The tightest margins are 0.6 dB of gain and 0.2 MHz of bandwidth.
 
 <img src="docs/images/bode.png" width="70%" alt="Gain and phase of the op-amp">
 
@@ -182,7 +182,7 @@ The first floorplan needed long wires between the stages. It passed DRC and LVS,
 
 *Layout of the VCO*
 
-The final layout runs at 480 MHz at a control voltage of 1.0 V. That is 22 % slower than the schematic, while the power hardly changes (197 to 196 µW). The formula explains both facts. The wires add about 2 fF to each node but do not change the current. The slowest point still reaches 840 MHz, so the target range is covered at all 15 points.
+The final layout runs at 480 MHz at a control voltage of 1.0 V. That is 22 % slower than the schematic, while the power hardly changes (197 to 196 µW). The formula explains both facts. The wires add about 2 fF to each node but do not change the current. The slowest point still reaches 840 MHz, so the target range is covered at all 15 points with a 1.8 V supply.
 
 <img src="docs/images/post.png" width="65%" alt="Tuning curve before and after layout">
 
@@ -208,6 +208,7 @@ More: [op-amp mistakes](opamp/design_history.md) and [VCO mistakes](vco/design_h
 
 ## 6. Limits and next steps
 
+- Both main circuits also work at 1.98 V, but not at 1.62 V. There the op-amp's worst gain falls to 23.6 dB, and the VCO covers its range at only 8 of 15 points.
 - Wire resistance was not extracted.
 - The op-amp uses an ideal reference current. A real bias circuit would vary with the corner.
 - The op-amp's CMRR, PSRR, slew rate and swing were not checked at the corners of the final version.
