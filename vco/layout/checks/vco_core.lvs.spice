@@ -1,0 +1,37 @@
+* NGSPICE file created from vco_core.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_01v8_VEW7B4 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.435 pd=3.58 as=0.435 ps=3.58 w=1.5 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_7QQFQW D S G VSUBS
+X0 S G D VSUBS sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_32GU4M D S G w_n109_n364#
+X0 S G D w_n109_n364# sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=0.87 ps=6.58 w=3 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_25J2QS B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=1.305 pd=9.58 as=1.305 ps=9.58 w=4.5 l=0.5
+.ends
+
+.subckt vco_stage in out vctrl vbp VDD GND
+XM1 GND M2/D GND vctrl sky130_fd_pr__nfet_01v8_VEW7B4
+XM2 M2/D out in GND sky130_fd_pr__nfet_01v8_7QQFQW
+XM3 M4/D out in VDD sky130_fd_pr__pfet_01v8_32GU4M
+XM4 VDD M4/D VDD vbp sky130_fd_pr__pfet_01v8_25J2QS
+.ends
+
+.subckt vco_core vctrl out GND VDD
+Xx1 x1/in x2/in vctrl MB2/G VDD GND vco_stage
+Xx2 x2/in x3/in vctrl MB2/G VDD GND vco_stage
+Xx3 x3/in x4/in vctrl MB2/G VDD GND vco_stage
+Xx4 x4/in x5/in vctrl MB2/G VDD GND vco_stage
+Xx5 x5/in x1/in vctrl MB2/G VDD GND vco_stage
+XMB1 GND MB2/G GND vctrl sky130_fd_pr__nfet_01v8_VEW7B4
+XMB2 VDD MB2/G VDD MB2/G sky130_fd_pr__pfet_01v8_25J2QS
+XMB3 GND out x1/in GND sky130_fd_pr__nfet_01v8_7QQFQW
+XMB4 VDD out x1/in VDD sky130_fd_pr__pfet_01v8_32GU4M
+.ends
+

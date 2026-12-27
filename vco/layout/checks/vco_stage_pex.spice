@@ -1,0 +1,36 @@
+* NGSPICE file created from vco_stage.ext - technology: sky130A
+
+.subckt vco_stage in out vctrl vbp GND VDD
+X0 GND vctrl M2/D GND sky130_fd_pr__nfet_01v8 ad=0.435 pd=3.58 as=0.435 ps=3.58 w=1.5 l=0.5
+X1 out in M2/D GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+X2 out in M4/D VDD sky130_fd_pr__pfet_01v8 ad=0.87 pd=6.58 as=0.87 ps=6.58 w=3 l=0.15
+X3 VDD vbp M4/D VDD sky130_fd_pr__pfet_01v8 ad=1.305 pd=9.58 as=1.305 ps=9.58 w=4.5 l=0.5
+C0 vctrl M2/D 0.07933f
+C1 vctrl in 0.00995f
+C2 vctrl out 0.00714f
+C3 vctrl vbp 0
+C4 vctrl M4/D 0
+C5 vctrl VDD 0.00695f
+C6 M2/D in 0.02275f
+C7 M2/D out 0.16352f
+C8 M2/D vbp 0
+C9 M2/D M4/D 0.00948f
+C10 M2/D VDD 0.00337f
+C11 in out 0.16913f
+C12 in vbp 0.00509f
+C13 in M4/D 0.04502f
+C14 in VDD 0.08819f
+C15 out vbp 0.006f
+C16 out M4/D 0.48522f
+C17 out VDD 0.10231f
+C18 vbp M4/D 0.17036f
+C19 vbp VDD 0.55731f
+C20 M4/D VDD 0.90748f
+C21 VDD GND 3.21697f
+C22 M4/D GND 0.28418f
+C23 vbp GND 0.13083f
+C24 out GND 0.31221f
+C25 in GND 0.17767f
+C26 M2/D GND 0.49532f
+C27 vctrl GND 0.57078f
+.ends
