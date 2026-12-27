@@ -1,154 +1,123 @@
-# Winter Analog Sprint 2026: SKY130 analog IC design
+# SKY130 analog design: inverter, two-stage op-amp and ring VCO
 
-A 20-day winter project (12 to 31 December 2026) in analog IC design, using only open-source tools and the SkyWater 130 nm process (SKY130). The sprint builds up from a CMOS inverter to a two-stage op-amp and a current-starved ring VCO, each taken from schematic to clean layout.
+Three analog circuits designed in the open SkyWater 130 nm process (SKY130), each taken from schematic to a checked layout with free tools. All results come from simulation. No chip was made.
 
-Each result is compared with the hand analysis from Sedra and Smith, *Microelectronic Circuits* (7th edition), to show where the textbook model holds and where a real short-channel process differs.
+![Layouts of the three circuits, not to the same scale](docs/images/layouts.png)
 
-**The whole project in one document: [PROJECT.md](PROJECT.md).** It covers the theory, the designs, the results and the lessons.
+## Results
 
-AI tools were used to speed up parts of the design, the scripts and the writing.
+The layout columns include the capacitance of the drawn wires. "Worst case" is the worst of 15 points: five process corners, each at -40, 27 and 125 C, with a 1.8 V supply.
 
-## Tools
+**Two-stage op-amp** (1.8 V supply, 2 pF load)
 
-| Tool | Use |
-|---|---|
-| [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) (Docker) | All tools in one container |
-| xschem | Schematic entry |
-| ngspice | Simulation |
-| Magic | Layout and DRC |
-| Netgen | LVS (layout versus schematic) |
-| SKY130A PDK | Process models, symbols and design rules |
-
-## Plan
-
-| Days | Work | Status |
-|---|---|---|
-| 1-2 | Toolchain; CMOS inverter schematic, simulation and layout | Done: DRC clean, LVS match, post-layout simulated |
-| 3-4 | gm/ID characterisation of SKY130 transistors | Done: sweeps, design charts, square-law comparison |
-| 5-9 | Two-stage Miller-compensated op-amp design | Done: gain, bandwidth and phase margin meet their targets at all 15 corner and temperature points; output swing target revised |
-| 10-13 | Op-amp layout, DRC, LVS, post-layout simulation | Done: DRC clean, LVS match, post-layout simulated |
-| 14-18 | Current-starved ring VCO, schematic to layout | Done: covers 200 to 800 MHz in the layout at all 15 corner and temperature points; DRC clean, LVS match |
-| 19-20 | Write-up | In progress |
-
-## Repository layout
-
-```
-inverter/
-  schematic/   inverter.sch (test bench with simulation commands),
-               inverter_core.sch (transistors and pins only, for LVS)
-  layout/      Magic layout (inverter.mag), LVS netlist (inverter.spice)
-               and parasitic netlist (inverter_pex.spice)
-  lvs/         Schematic netlist and Netgen report
-  postlayout/  Test bench comparing schematic and layout (tb_compare.spice)
-  results/     Plots and ngspice measurements
-  results.md   Results table and analysis
-gmid/
-  schematic/   gmid_sweep.sch (V_GS sweeps of both devices at four lengths)
-  data/        ngspice sweep data (v_gs, id, gm, gds, cgg, vth)
-  charts/      Design charts and fitted Sedra parameters
-  gmid_charts.py  Draws the charts from the data
-  results.md   Results and comparison with the square-law model
-opamp/
-  opamp_core.sch, .sym   The op-amp
-  tb_opamp_*.sch         Test benches: AC, CMRR and PSRR, output swing, step response
-  run_*.sh               Scripts that run the tests, corners, noise, Monte Carlo
-                         and the schematic-layout comparison
-  layout/                Magic layout, DRC and LVS script, extracted netlist
-  results/               Numbers and pictures
-  results.md             Results table and analysis
-  hand_sizing.md         First design from the gm/ID charts
-  design_history.md      Changes, mistakes and corrections
-vco/
-  vco_stage.sch, .sym    One stage: an inverter between two current limiters
-  vco_core.sch, .sym     Five stages, bias pair and output buffer
-  tb_vco*.sch            Test benches: oscillation, tuning curve
-  run_*.sh               Scripts for the corners and the jitter
-  layout/                Magic layout, DRC and LVS script, extracted netlist,
-                         post-layout tuning curve
-  results/               Numbers and pictures
-  results.md             Results table and analysis
-  design_history.md      Mistakes and corrections
-setup/
-  designinit   Container settings that select the SKY130A PDK
-PROJECT.md     The whole project in one document (pictures in docs/images/)
-log.md         Daily log: what was done, what broke, next task
-```
-
-## Inverter: key results so far
-
-SKY130 1.8 V devices, L = 0.15 um, W_n = 1 um, 10 fF load, typical corner, 27 C.
-
-| Quantity | W_p = 2 um | W_p = 3 um |
-|---|---|---|
-| Switching threshold V_M | 0.872 V | 0.893 V |
-| Noise margins NM_L / NM_H | 0.741 / 0.811 V | 0.765 / 0.781 V |
-| Average propagation delay t_P | 46.0 ps | 41.3 ps |
-| Rise time / fall time | 78.5 / 47.8 ps | 55.8 / 49.3 ps |
-
-Widening the pFET from 2 um to 3 um balances its strength against the nFET: V_M moves to within 7 mV of VDD/2, and the rise time comes close to the fall time. The W_p = 3 um inverter was then laid out in Magic. It is DRC clean and passes LVS ("Circuits match uniquely"). With the extracted wiring capacitance, it is about 12 % slower than the schematic: t_P rises from 39.5 ps to 44.3 ps.
-
-Full analysis in [inverter/results.md](inverter/results.md).
-
-## gm/ID characterisation: key results
-
-Sweeps of SKY130 nFET and pFET (W = 5 um, L = 0.15 to 2 um, |V_DS| = 0.9 V) give design charts of current density, intrinsic gain and f_T against g_m/I_D. Fitting the square law to the same data gives the Sedra parameters:
-
-| Parameter | L = 2 um | L = 0.15 um |
-|---|---|---|
-| k'n / k'p (uA/V^2) | 219 / 62 | 125 / 40 |
-| V_tn / abs(V_tp), model (V) | 0.55 / 1.04 | 0.71 / 0.70 |
-
-The ratio k'n/k'p is 3.5 at L = 2 um and 3.1 at L = 0.15 um. The Day 1 inverter, also at 0.15 um, gave about 3.3. At minimum length, k' falls by about 40 % and V_t shifts (up for the nFET, down for the pFET), so the textbook model with one fixed k' and V_t does not hold across lengths.
-
-Full analysis in [gmid/results.md](gmid/results.md).
-
-## Two-stage op-amp: key results
-
-![Op-amp layout](opamp/results/layout_view.png)
-
-Typical corner, 27 C, 1.8 V supply, 2 pF load.
-
-| Quantity | Target | Schematic | Layout |
+| Quantity | Target | Layout, typical | Layout, worst case |
 |---|---|---|---|
-| DC gain | >= 70 dB | 74.5 dB | 74.6 dB |
-| Unity-gain bandwidth | >= 20 MHz | 26.0 MHz | 24.9 MHz |
-| Phase margin | >= 60 deg | 65.8 deg | 66.2 deg |
-| Slew rate, rising / falling | >= 10 V/us | 15.4 / 17.1 V/us | 14.7 / 16.3 V/us |
-| CMRR / PSRR | >= 70 / 60 dB | 83.2 / 71.4 dB | 81.6 / 72.0 dB |
-| Offset, 3 sigma | <= 5 mV | 4.4 mV | not run |
+| DC gain | >= 70 dB | 74.6 dB | 70.6 dB |
+| Unity-gain bandwidth | >= 20 MHz | 24.9 MHz | 20.2 MHz |
+| Phase margin | >= 60 deg | 66.2 deg | 65.3 deg |
+| Slew rate, rising / falling | >= 10 V/us | 14.7 / 16.3 V/us | not run |
+| CMRR / PSRR | >= 70 / 60 dB | 81.6 / 72.0 dB | not run |
+| Output swing | 0.35 to 1.45 V (revised) | 0.33 to 1.48 V | not run |
+| Offset, 3 sigma (schematic) | <= 5 mV | 4.4 mV | not run |
+| Power | | 244 uW | 246 uW |
+| Input range as a buffer | | 0.75 to 1.10 V | not run |
+| Settling to 1 % after a 0.4 V step, rising / falling | | 35 / 40 ns | not run |
+| Layout size | | 52 x 39 um | |
 
-Gain, bandwidth and phase margin also meet the targets in the layout at five process corners and three temperatures (worst case 70.6 dB, 20.2 MHz, 65.3 deg). The output swing is 0.33 to 1.48 V; the original target of 0.2 to 1.6 V was missed and then revised.
+The first swing target was 0.2 to 1.6 V. The design missed it, so the target was revised.
 
-The hand design needed six versions to get here. The changes and the mistakes are recorded in [opamp/design_history.md](opamp/design_history.md). Full analysis in [opamp/results.md](opamp/results.md).
+<img src="docs/images/bode.png" width="620" alt="Gain and phase of the op-amp with bandwidth and phase margin marked">
 
-## Ring VCO: key results
+**Ring VCO** (1.8 V supply, 10 fF load)
 
-![Ring VCO layout](vco/results/layout_view.png)
+| Quantity | Target | Layout, typical | Layout, worst case |
+|---|---|---|---|
+| Highest frequency | >= 800 MHz | 1044 MHz | 840 MHz |
+| Frequency at 1.0 V control | | 480 MHz | 385 to 584 MHz (full spread) |
+| Power at 1.0 V control | | 196 uW | |
+| Gain K_VCO, 0.9 to 1.1 V | | 1708 MHz/V | |
+| RMS period jitter at 1.0 V (schematic) | | 1.59 ps | |
+| Layout size | | 12.1 x 15.1 um | |
 
-Five current-starved stages, 1.8 V supply, 10 fF load, typical corner, 27 C.
+The full range of 200 to 800 MHz is covered at all 15 points with a 1.8 V supply.
+
+**CMOS inverter** (1.8 V supply, 10 fF load)
 
 | Quantity | Schematic | Layout |
 |---|---|---|
-| Frequency at vctrl = 0.8 / 1.0 / 1.8 V | 174 / 614 / 1354 MHz | 138 / 480 / 1044 MHz |
-| KVCO, 0.9 to 1.1 V | 2233 MHz/V | 1708 MHz/V |
-| Power at 0.8 / 1.0 / 1.8 V | 60 / 197 / 464 uW | 61 / 196 / 458 uW |
-| Frequency at 1.0 V over 15 corner points | 477 to 753 MHz | 385 to 584 MHz |
-| Lowest maximum over 15 corner points (target 800 MHz) | 1078 MHz | 840 MHz |
-| RMS period jitter at 1.0 V, white noise of limiters and bias | 1.59 ps (0.10 % of the period) | not run |
+| Switching voltage | 0.893 V | not run |
+| Average delay | 39.5 ps | 44.3 ps |
+| Layout size | | 2.1 x 9.6 um |
 
-The wires make the ring 20 to 23 % slower and leave its power almost unchanged. They add about 2 fF to nodes of only 8 fF. The first floorplan had longer wires and halved the frequency, so it was replaced.
+**Supply voltage** (layouts, worst of the 15 points at each supply)
 
-The mistakes and their corrections are recorded in [vco/design_history.md](vco/design_history.md). Full analysis in [vco/results.md](vco/results.md).
+| Supply | Op-amp gain | Op-amp bandwidth | VCO points that cover 200 to 800 MHz |
+|---|---|---|---|
+| 1.62 V | 23.6 dB, fails | 5.5 MHz, fails | 8 of 15 |
+| 1.80 V | 70.6 dB | 20.2 MHz | 15 of 15 |
+| 1.98 V | 75.8 dB | 20.3 MHz | 15 of 15 |
 
-## Reproducing the simulation
+Both circuits accept a supply 10 % above 1.8 V, but not 10 % below it. The op-amp was tested with an input of 1.0 V. An input of 0.8 V brings its worst gain at 1.62 V up to 68.8 dB, still just below the target.
 
-1. Start IIC-OSIC-TOOLS with this repository's working folder mounted as `/foss/designs`.
-2. Copy `setup/designinit` to `/foss/designs/.designinit`, so the container selects SKY130A at start-up.
-3. Open the schematic: `cd /foss/designs/inverter/schematic && xschem inverter.sch`.
-4. Click **Netlist**, then **Simulate**. The plots and measurements appear in ngspice.
-5. LVS: `cd /foss/designs/inverter && netgen -batch lvs "layout/inverter.spice inverter" "lvs/inverter_core.spice inverter_core" $PDKPATH/libs.tech/netgen/sky130A_setup.tcl lvs_report.out`
-6. Post-layout comparison: `cd /foss/designs/inverter/postlayout && ngspice tb_compare.spice`
-7. Op-amp, all schematic tests: `cd /foss/designs/opamp && bash run_all.sh`
-8. Op-amp layout: `cd /foss/designs/opamp/layout && bash check_layout.sh`, then `cd .. && bash run_postlayout.sh`
-9. Ring VCO: open `vco/tb_vco.sch` in xschem for the first oscillation, or `vco/tb_vco_tune.sch` for the tuning curve. Corners and jitter: `cd /foss/designs/vco && bash run_corners_vco.sh && bash run_jitter_vco.sh`
-10. Ring VCO layout: `cd /foss/designs/vco/layout && bash check_layout.sh vco_core && bash run_postlayout_vco.sh`
+**Layout checks.** All three layouts have no design rule errors (DRC), and each one matches its schematic (LVS). The reports are in [inverter/lvs](inverter/lvs), [opamp/layout/checks](opamp/layout/checks) and [vco/layout/checks](vco/layout/checks).
+
+## Why I did this project
+
+I am a second-year student with a strong interest in analog circuits and electronics. I wanted to go beyond the textbook, experiment, and see how circuits behave in practice. This was almost my first time simulating circuits in different software tools, and it is my first project at this level.
+
+## Main design choices
+
+- **Sizes from gm/ID charts.** At the shortest length, the textbook square law predicts about 1.5 times the simulated current. The first op-amp sizes therefore came from simulated charts.
+- **Two op-amp stages.** A gain of 70 dB is a factor of about 3200. The first stage gives about 130 by hand calculation, so a second stage is needed.
+- **nFET input pair.** At L = 1 um, an nFET carries 3.3 to 3.8 times the current of an equally wide pFET, so it is faster.
+- **Large input transistors.** Random differences between transistors shrink as their area grows. Enlarging the input pair and its mirror cut the offset from 9.0 to 4.4 mV.
+- **Current-limited ring stages.** Five plain inverters in a ring run at 3.78 GHz. Two extra transistors in each stage limit the current. They slow the ring to the target range and let a control voltage tune it.
+- **Stacked ring layout.** The first floorplan had long wires and ran at only 327 MHz. Stacking the transistors shortened the wires and gave 480 MHz.
+
+## What the layouts showed
+
+The wires cost the op-amp 4 % of its bandwidth and the ring 22 % of its frequency. They add 12 % to the inverter's delay. A 0.8 pF capacitor sets the op-amp's speed, so a few femtofarads of wire matter little. Each ring node has only about 8 fF, and its wires add 2 fF.
+
+## Where to find things
+
+| Folder | Contents | Details |
+|---|---|---|
+| `inverter/` | Schematic, layout, comparison with hand analysis | [results](inverter/results.md) |
+| `gmid/` | Transistor sweeps and design charts | [results](gmid/results.md) |
+| `opamp/` | Schematic, test benches, layout, scripts | [results](opamp/results.md), [hand sizing](opamp/hand_sizing.md), [mistakes and fixes](opamp/design_history.md) |
+| `vco/` | Schematic, test benches, layout, scripts | [results](vco/results.md), [mistakes and fixes](vco/design_history.md) |
+| `setup/` | Container settings that select SKY130 | |
+
+[PROJECT.md](PROJECT.md) covers the theory, the designs and the results in one document.
+
+## Run it
+
+The tools are xschem (schematics), ngspice (simulation), Magic (layout) and Netgen (LVS). All of them run in the [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) container.
+
+1. Start the container with this repository mounted as `/foss/designs`.
+2. Copy `setup/designinit` to `/foss/designs/.designinit` and restart the container. This selects SKY130.
+3. Run a command from its folder:
+
+| Folder | Command | Result |
+|---|---|---|
+| `inverter/postlayout` | `ngspice tb_compare.spice` | Delays of schematic and layout |
+| `gmid` | `python3 gmid_charts.py` | Design charts |
+| `opamp` | `bash run_all.sh` | All schematic tests |
+| `opamp/layout` | `bash check_layout.sh` | DRC, LVS and wire capacitance |
+| `opamp` | `bash run_postlayout.sh` | Schematic against layout |
+| `opamp` | `bash run_supply.sh` | Operating point, input range and supply test |
+| `vco` | `bash run_corners_vco.sh` | Tuning curves at 15 points |
+| `vco` | `bash run_jitter_vco.sh` | Jitter |
+| `vco/layout` | `bash check_layout.sh vco_core` | DRC, LVS and wire capacitance |
+| `vco/layout` | `bash run_postlayout_vco.sh` | Tuning curve of the layout |
+| `vco/layout` | `bash run_supply_vco.sh` | Supply test |
+
+## Limits
+
+- Neither the op-amp nor the VCO meets its targets at all points with a 1.62 V supply.
+- Wire resistance is not included.
+- The op-amp uses an ideal reference current that does not change with the corner.
+- At 1.8 V, its worst-case gain and bandwidth pass by only 0.6 dB and 0.2 MHz.
+- Jitter was simulated on the schematic, without flicker or supply noise.
+
+AI tools were used to speed up parts of the design, the scripts and the writing.

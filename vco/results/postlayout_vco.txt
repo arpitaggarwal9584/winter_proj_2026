@@ -1,5 +1,6 @@
 tt, 27 C
 vctrl   MHz schematic   MHz layout   change     uW schematic   uW layout
+ 0.7             44           35      -20 %             22          23
  0.8            174          138      -20 %             60          61
  0.9            383          301      -21 %            122         122
  1.0            614          480      -22 %            197         196
@@ -21,10 +22,10 @@ ss   -40          75       395       952   yes
 ss    27         109       403       903   yes
 ss   125         133       396       840   yes
 ff   -40         139       584      1290   yes
-ff    27         170       565      1207   yes
+ff    27         171       565      1207   yes
 ff   125         181       515      1084   yes
 sf   -40         157       550      1097   yes
-sf    27         193       543      1057   yes
+sf    27         194       543      1057   yes
 sf   125         213       518       989   yes
 fs   -40          60       405      1099   yes
 fs    27          89       409      1020   yes
