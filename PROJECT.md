@@ -140,7 +140,7 @@ The layout passes DRC and LVS. It keeps the gain at 74.6 dB and loses 4 % of the
 
 <img src="docs/images/bode.png" width="70%" alt="Gain and phase of the op-amp">
 
-*Gain and phase of the op-amp, from the schematic and from the layout*
+*Gain and phase of the op-amp. The bandwidth is where the gain crosses 0 dB, and the phase margin is the distance to −180° there*
 
 Details: [opamp/results.md](opamp/results.md)
 
