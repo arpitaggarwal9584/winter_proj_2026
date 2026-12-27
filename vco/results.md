@@ -118,7 +118,7 @@ A lower supply also lowers the highest control voltage, so the ring cannot reach
 
 ![Jitter](../docs/images/jitter.png)
 
-The figure comes from a repeat run with new random noise. Its RMS values are 1.60 and 3.09 ps, close to the table. The error after 100 periods differs more (about 18 ps instead of 13.1 ps for the limiters and bias), because few independent groups go into it.
+The figure comes from a repeat run with new random noise. Its RMS values are 1.60 and 3.09 ps, close to the table. After 100 periods it gave 18.0 and 34.3 ps, against 13.1 and 36.0 ps in the table. That error differs more between runs, because only about 24 independent groups go into it.
 
 Schematic, vctrl = 1.0 V, tt, 27 C, 2444 periods.
 
